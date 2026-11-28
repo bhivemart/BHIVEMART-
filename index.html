@@ -30,31 +30,6 @@
       padding-bottom: 78px;
     }
 
-    .top-strip {
-      background: var(--dark-green);
-      color: var(--cream-white);
-      font-size: 0.78rem;
-      padding: 0.45rem 1rem;
-    }
-    .top-strip-inner {
-      max-width: 1240px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-    .top-links { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
-    .wa-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--golden-beige);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
     header {
       position: sticky;
       top: 0;
@@ -77,7 +52,7 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      cursor: pointer;
+      user-select: none;
     }
     .brand-logo-box {
       width: 44px;
@@ -92,103 +67,145 @@
       border: 1.5px solid var(--golden-beige);
     }
     .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-title { font-weight: 800; font-size: 1.12rem; letter-spacing: 0.4px; line-height: 1.1; }
+    .brand-title { font-weight: 800; font-size: 1.12rem; letter-spacing: 0.4px; line-height: 1.1; cursor: pointer; }
     .brand-tag { font-size: 0.62rem; color: var(--golden-beige); letter-spacing: 0.7px; display: block; font-weight: 600; }
 
     .btn-pill {
       background: rgba(248, 247, 240, 0.14);
       color: var(--cream-white);
       border: 1px solid rgba(216, 182, 106, 0.5);
-      padding: 0.4rem 0.72rem;
+      padding: 0.42rem 0.78rem;
       border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      position: relative;
     }
     .btn-gold { background: var(--golden-beige); color: var(--dark-green); font-weight: 700; border: none; }
     .btn-forest { background: var(--forest-green); color: var(--cream-white); border: none; }
     .btn-danger { background: #9e2a2b; color: #fff; border: none; }
+    .btn-warn { background: #b45309; color: #fff; border: none; }
 
+    .notif-count-badge {
+      background: #c5221f;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      line-height: 1.3;
+    }
+
+    /* Boxed Category Strip */
     .cat-strip-bar {
+      max-width: 1240px;
+      margin: 0.65rem auto 0;
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+    .cat-box-card {
+      background: rgba(248, 247, 240, 0.14);
+      color: var(--cream-white);
+      border: 1px solid rgba(216, 182, 106, 0.45);
+      padding: 0.35rem 0.7rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+    }
+    .cat-box-card img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--cream-white);
+    }
+    .cat-box-card.active {
+      background: var(--golden-beige);
+      color: var(--dark-green);
+      font-weight: 800;
+      border-color: var(--golden-beige);
+    }
+
+    .search-bar {
       max-width: 1240px;
       margin: 0.55rem auto 0;
       display: flex;
-      gap: 0.4rem;
-      overflow-x: auto;
-      padding-bottom: 0.2rem;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: nowrap;
     }
-    .cat-chip {
-      background: rgba(248, 247, 240, 0.12);
-      color: var(--cream-white);
-      border: 1px solid rgba(216, 182, 106, 0.35);
-      padding: 0.25rem 0.65rem;
-      border-radius: 99px;
-      font-size: 0.75rem;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .cat-chip.active { background: var(--golden-beige); color: var(--dark-green); font-weight: 700; }
-
-    .search-bar { max-width: 1240px; margin: 0.55rem auto 0; display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .search-bar input, .search-bar select {
-      padding: 0.55rem 0.85rem;
+    .search-bar select {
+      width: auto;
+      min-width: 118px;
+      max-width: 145px;
+      flex-shrink: 0;
+      padding: 0.5rem 0.65rem;
       border-radius: 10px;
       border: none;
       background: var(--cream-white);
       color: var(--dark-green);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
-    .search-bar input { flex: 1 1 220px; }
-    .search-bar select { width: auto; min-width: 145px; }
+    .search-bar input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--cream-white);
+      color: var(--dark-green);
+      font-size: 0.85rem;
+    }
 
     .hero {
       background: linear-gradient(135deg, var(--forest-green) 0%, var(--dark-green) 100%);
       color: var(--cream-white);
-      padding: 2.2rem 1.2rem;
+      padding: 1.15rem 1rem 1.45rem;
     }
     .hero-inner {
-      max-width: 1240px;
+      max-width: 960px;
       margin: auto;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
       align-items: center;
     }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(216, 182, 106, 0.18);
-      color: var(--golden-beige);
-      padding: 0.28rem 0.8rem;
-      border-radius: 99px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-bottom: 0.65rem;
-    }
-    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 0.55rem; line-height: 1.2; }
-    .hero p { opacity: 0.92; font-size: 0.94rem; margin-bottom: 1.15rem; max-width: 600px; }
 
-    /* Banner Slider Box */
     .hero-visual {
       background: var(--cream-white);
       color: var(--dark-green);
       border-radius: 16px;
-      padding: 0.75rem;
+      padding: 0.5rem;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
       border: 2px solid var(--golden-beige);
       text-align: center;
       position: relative;
       overflow: hidden;
+      width: 100%;
     }
     .banner-stage {
       position: relative;
       width: 100%;
-      height: 225px;
-      border-radius: 10px;
+      aspect-ratio: 16 / 9;
+      min-height: 190px;
+      max-height: 360px;
+      border-radius: 11px;
       overflow: hidden;
-      background: #EAE8DC;
+      background: #F3F1E6;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -196,14 +213,15 @@
     .banner-stage img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      display: block;
       transition: opacity 0.4s ease;
     }
     .banner-dots {
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
       flex-wrap: wrap;
     }
     .banner-dot {
@@ -233,11 +251,11 @@
 
     .grid-products {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 0.95rem;
     }
     .product-card {
-background: var(--white);
+      background: var(--white);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -254,6 +272,7 @@ background: var(--white);
       justify-content: center;
       overflow: hidden;
       position: relative;
+      cursor: pointer;
     }
     .product-img img { width: 100%; height: 100%; object-fit: cover; }
     .media-pill-tag {
@@ -282,8 +301,17 @@ background: var(--white);
       cursor: pointer;
     }
     .product-body { padding: 0.8rem; }
-    .product-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.25rem; }
-    .product-meta { font-size: 0.74rem; opacity: 0.75; margin-bottom: 0.35rem; }
+    .product-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.2rem; cursor: pointer; color: var(--forest-green); }
+    .product-desc-short {
+      font-size: 0.76rem;
+      color: #44554b;
+      margin-bottom: 0.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-meta { font-size: 0.74rem; opacity: 0.78; margin-bottom: 0.35rem; }
     .price-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.55rem; font-weight: 700; color: var(--forest-green); }
     .old-price { text-decoration: line-through; color: #777; font-weight: 400; font-size: 0.8rem; }
     .card-btns { display: flex; gap: 0.35rem; }
@@ -307,6 +335,106 @@ background: var(--white);
       cursor: pointer;
       font-size: 0.8rem;
       font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--white);
+      color: var(--dark-green);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .notif-card {
+      background: var(--cream-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest-green);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+    .notif-card.unread {
+      background: #eef7f1;
+      border-left-color: #d97706;
+    }
+
+    .modal-main-media {
+      width: 100%;
+      max-height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EAE8DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.65rem;
+    }
+    .modal-main-media img, .modal-main-media video {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      background: #111;
+    }
+    .modal-thumbs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .modal-thumbs img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .chat-bubble-box {
+      background: var(--cream-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.84rem;
+    }
+    .chat-reply-tag {
+      margin-top: 0.35rem;
+      padding-left: 0.6rem;
+      border-left: 3px solid var(--forest-green);
+      color: var(--forest-green);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .var-pill-btn {
+      background: var(--cream-white);
+      color: var(--dark-green);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .var-pill-btn.active-var {
+      background: var(--forest-green);
+      color: var(--cream-white);
+      border-color: var(--forest-green);
     }
 
     .info-grid {
@@ -339,14 +467,6 @@ background: var(--white);
     }
     .info-card h3, .panel-card h2, .panel-card h3 { color: var(--forest-green); margin-bottom: 0.45rem; }
 
-    .referral-banner {
-      background: var(--dark-green);
-      color: var(--cream-white);
-      border-radius: 16px;
-      padding: 1.5rem;
-      border-left: 5px solid var(--golden-beige);
-    }
-
     label { display: block; font-size: 0.8rem; font-weight: 600; margin-top: 0.55rem; margin-bottom: 0.25rem; }
     input, select, textarea {
       width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border);
@@ -369,6 +489,11 @@ background: var(--white);
       color: #137333;
       border: 1px solid #a8dab5;
     }
+    .badge-alert {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
     .sub-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.75rem 0; }
     .sub-tab-btn {
       background: var(--cream-white);
@@ -389,24 +514,28 @@ background: var(--white);
     .msg.ok { display: block; background: #e6f4ea; color: #137333; }
     .msg.err { display: block; background: #fce8e6; color: #c5221f; }
 
+    /* Floating WhatsApp Logo Button Only */
     .wa-float {
       position: fixed;
       right: 16px;
       bottom: 84px;
       z-index: 110;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
       background: #25D366;
       color: #FFFFFF;
       text-decoration: none;
-      padding: 0.55rem 0.85rem;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
+      transition: transform 0.2s ease;
     }
+    .wa-float:hover { transform: scale(1.06); }
+    .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
 
+    /* Fixed Bottom Icon Navigation Bar */
     .mobile-nav {
       position: fixed;
       bottom: 0;
@@ -416,28 +545,45 @@ background: var(--white);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 0.55rem 0;
+      align-items: center;
+      padding: 0.42rem 0;
       z-index: 99;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
     }
     .mobile-nav button {
       background: none;
       border: none;
       color: var(--dark-green);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-align: center;
       font-weight: 700;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      padding: 0.25rem 0.65rem;
+      border-radius: 10px;
+    }
+    .mobile-nav button .nav-ico {
+      font-size: 1.25rem;
+      line-height: 1;
     }
     .mobile-nav button.active-mob {
       color: var(--forest-green);
-      text-decoration: underline;
+      background: rgba(23, 75, 53, 0.08);
     }
-
-    @media (min-width: 768px) {
-      .hero-inner { grid-template-columns: 1.25fr 0.85fr; }
-      .mobile-nav { display: none; }
-      .wa-float { bottom: 20px; }
-      body { padding-bottom: 0; }
+    .cart-badge-pill {
+      position: absolute;
+      top: 0;
+      right: 6px;
+      background: var(--forest-green);
+      color: var(--cream-white);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 99px;
     }
 
     footer {
@@ -452,24 +598,10 @@ background: var(--white);
 </head>
 <body>
 
-  <!-- A. Announcement Bar -->
-  <div class="top-strip">
-    <div class="top-strip-inner">
-      <span id="annText">Welcome to BHIVE MART — From Bagerhat, Bangladesh to the World.</span>
-      <div class="top-links">
-        <span id="freeDelNote" style="color:var(--golden-beige);font-weight:600;">Cash on Delivery Available</span>
-        <a class="wa-link" id="topWaLink" href="https://wa.me/8801611110611" target="_blank" rel="noopener noreferrer">
-          <span>WhatsApp: <span id="topWaNum">01611110611</span></span>
-        </a>
-        <a id="topFbLink" href="https://www.facebook.com/share/19tShQMVbS/" target="_blank" rel="noopener noreferrer" style="color:#F8F7F0;text-decoration:none;">Facebook</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- B & C. Clean Header -->
+  <!-- Header with Notification Bell Button on Top Right -->
   <header>
-     <div class="nav-top">
-      <div class="brand" id="goStoreBrand">
+    <div class="nav-top">
+      <div class="brand">
         <div class="brand-logo-box">
           <img id="headerLogoImg" src="assets/company-logo.png" alt="BHIVE Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <span style="display:none;font-weight:800;color:#174B35;font-size:0.85rem;">BH</span>
@@ -480,18 +612,21 @@ background: var(--white);
         </div>
       </div>
 
-      <button class="btn-pill btn-gold" id="navCartBtn" type="button">Cart (<span id="cartCount">0</span>)</button>
+      <button class="btn-pill btn-gold" id="navNotifBellBtn" type="button" aria-label="Notifications">
+        🔔 <span class="notif-count-badge" id="notifUnreadCount">0</span>
+      </button>
     </div>
 
+    <!-- Boxed Categories with Logo -->
     <div class="cat-strip-bar" id="headerCatStrip"></div>
 
     <div class="search-bar" id="storeSearchBar">
-      <input type="search" id="searchInput" placeholder="Search BHive Fresh, Tech, Home, Living..." aria-label="Search products">
       <select id="sortSelect" aria-label="Sort products">
         <option value="newest">Newest First</option>
         <option value="price_asc">Price: Low to High</option>
         <option value="price_desc">Price: High to Low</option>
       </select>
+      <input type="search" id="searchInput" placeholder="Search BHive Fresh, Tech, Home, Living..." aria-label="Search products">
     </div>
   </header>
 
@@ -504,21 +639,6 @@ background: var(--white);
   <div id="view-store">
     <section class="hero">
       <div class="hero-inner">
-        <div>
-          <span class="hero-badge" id="heroLocationBadge">From Bagerhat to the World</span>
-          <h1 id="heroTitleEl">Smart Shopping. Better Living.</h1>
-          <p id="heroSubEl">
-            Trusted Smart Gadgets, Home Appliances, and Fresh Food Items—crafted for everyday comfort and automated customer rewards.
-          </p>
-          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-            <a href="#trendingSection" class="btn-pill btn-gold" style="padding:0.65rem 1.35rem;">Shop Trending</a>
-            <a id="heroWaBtn" href="https://wa.me/8801611110611" target="_blank" rel="noopener noreferrer" class="btn-pill" style="padding:0.65rem 1.2rem;">
-              WhatsApp: 01611110611
-            </a>
-          </div>
-        </div>
-
-        <!-- 10-Banner Auto-Slider (Every 5 seconds) -->
         <div class="hero-visual">
           <div class="banner-stage" id="bannerStage">
             <div id="bannerFallbackBox" style="padding:1rem;">
@@ -528,11 +648,14 @@ background: var(--white);
           </div>
           <div class="banner-dots" id="bannerDots"></div>
         </div>
+
+        <div>
+          <a href="#trendingSection" class="btn-pill btn-gold" style="padding:0.6rem 1.4rem;">Shop Trending</a>
+        </div>
       </div>
     </section>
 
     <main class="container">
-      <!-- Trending Products Section -->
       <section id="trendingSection">
         <div class="section-head">
           <h2 id="trendingHeading">Trending Products</h2>
@@ -543,39 +666,19 @@ background: var(--white);
         </div>
       </section>
 
-      <section style="margin-top:2.2rem;">
-        <div class="referral-banner">
-          <span class="hero-badge">BHIVE REFERRAL & GIFT REWARDS</span>
-          <h2 style="color:var(--golden-beige);margin-bottom:0.45rem;">Share BHIVE, Unlock Exclusive Gifts</h2>
-          <p style="font-size:0.9rem;margin-bottom:1rem;">
-            Invite friends with your unique referral link. Earn referrer gifts on qualifying delivered orders, while referred downline members unlock a gift on their 4th qualifying order.
-          </p>
-          <button type="button" class="btn-pill btn-gold" id="openAccountFromBanner">Referral Dashboard & Orders</button>
-        </div>
-      </section>
-
       <section style="margin-top:2rem;">
-        <div class="section-head"><h2>Why Shop with BHIVE MART</h2></div>
-        <div class="info-grid">
-          <div class="info-card"><h3>Secure Shopping</h3><p style="font-size:0.86rem;">Protected accounts, transparent pricing, and cash on delivery convenience.</p></div>
-          <div class="info-card"><h3>Fast Delivery</h3><p style="font-size:0.86rem;">Reliable Bagerhat local delivery and nationwide courier dispatch.</p></div>
-          <div class="info-card"><h3>Customer Support</h3><p style="font-size:0.86rem;">Direct assistance via WhatsApp hotline 01611110611.</p></div>
-          <div class="info-card"><h3>Easy Returns</h3><p style="font-size:0.86rem;">Clear order status tracking and hassle-free issue resolution.</p></div>
-        </div>
-      </section>
-
-      <section style="margin-top:2rem;">
-        <div class="section-head"><h2>Verified Customer Reviews</h2></div>
-        <div class="info-grid" id="approvedReviewsBox">
-          <div class="info-card">Loading reviews...</div>
-        </div>
+        <div class="info-grid" id="approvedReviewsBox" style="display:none;margin-bottom:1rem;"></div>
         <div class="panel-card" style="margin-top:1rem;">
-          <h3>Write a Product Review</h3>
+          <h3>BHIVE MART Review</h3>
           <form id="reviewForm">
-            <div class="info-grid">
-              <div><label>Product</label><select id="reviewProductId" required></select></div>
-              <div><label>Rating (1 to 5)</label><select id="reviewRating"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></div>
-            </div>
+            <label>Rating (1 to 5)</label>
+            <select id="reviewRating">
+              <option value="5">5 ★</option>
+              <option value="4">4 ★</option>
+              <option value="3">3 ★</option>
+              <option value="2">2 ★</option>
+              <option value="1">1 ★</option>
+            </select>
             <label>Your Comment</label>
             <textarea id="reviewComment" rows="2" required placeholder="Share your experience with BHIVE MART..."></textarea>
             <button type="submit" class="btn btn-forest" style="margin-top:0.7rem;">Submit Review</button>
@@ -585,7 +688,162 @@ background: var(--white);
     </main>
   </div>
 
-  <!-- VIEW 2: CUSTOMER ACCOUNT & SETTINGS -->
+  <!-- NOTIFICATION CENTER MODAL -->
+  <div id="notifModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <h2 style="color:var(--forest-green);font-size:1.12rem;">🔔 Notifications</h2>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" class="btn btn-gold" id="markAllReadBtn">Mark All Read</button>
+          <button type="button" class="btn btn-danger" id="closeNotifModalBtn">✕</button>
+        </div>
+      </div>
+      <div id="notifListBox">Loading notifications...</div>
+    </div>
+  </div>
+
+  <!-- SHARE & REFERRAL MODAL -->
+  <div id="shareModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+        <h2 style="color:var(--forest-green);font-size:1.12rem;">Share BHIVE MART & Earn Referral</h2>
+        <button type="button" class="btn btn-danger" id="closeShareModalBtn">✕</button>
+      </div>
+      <p style="font-size:0.84rem;opacity:0.88;margin-bottom:0.75rem;">
+        নিচের লিংকটি বন্ধুদের সাথে শেয়ার করুন। আপনার রেফারেল কোডে বন্ধু অর্ডার করলে আপনি এবং আপনার বন্ধু গিফট রিওয়ার্ড পাবেন!
+      </p>
+
+      <div style="background:var(--cream-white);border:1px dashed var(--forest-green);border-radius:10px;padding:0.75rem;margin-bottom:0.75rem;">
+        <div style="font-size:0.78rem;opacity:0.8;">Your Share / Referral Link:</div>
+        <input type="text" id="shareUrlInput" readonly style="margin-top:0.35rem;font-size:0.82rem;background:#fff;">
+        <div id="shareRefCodeNote" style="font-size:0.78rem;color:var(--forest-green);font-weight:700;margin-top:0.35rem;"></div>
+      </div>
+
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="copyShareLinkBtn" style="flex:1;">📋 Copy Link</button>
+        <button type="button" class="btn btn-forest" id="nativeShareBtn" style="flex:1;">📤 Share Now</button>
+      </div>
+      <div id="shareLoginHint" style="margin-top:0.7rem;font-size:0.8rem;opacity:0.85;"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAILS + VARIATIONS + REVIEWS + ASK/CHAT MODAL -->
+  <div id="productDetailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <h2 id="pdmTitle" style="color:var(--forest-green);font-size:1.15rem;">Product Details</h2>
+        <button type="button" class="btn btn-danger" id="closePdmBtn">✕ Close</button>
+      </div>
+
+      <p id="pdmDescription" style="font-size:0.86rem;color:#33443a;margin-bottom:0.75rem;background:var(--cream-white);padding:0.65rem 0.75rem;border-radius:10px;border:1px solid var(--border);"></p>
+
+      <div class="modal-main-media" id="pdmMainMedia"></div>
+      <div class="modal-thumbs" id="pdmThumbs"></div>
+
+      <div id="pdmVariationsWrap" style="margin-bottom:0.8rem;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+        <div class="price-row" id="pdmPriceRow" style="margin-bottom:0;font-size:1.1rem;"></div>
+        <div id="pdmRatingSummary" class="badge">No ratings yet</div>
+      </div>
+
+      <div style="font-size:0.84rem;opacity:0.85;margin-bottom:0.75rem;" id="pdmMeta"></div>
+
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+        <button type="button" class="btn btn-forest" id="pdmAddCartBtn">Add to Cart</button>
+        <button type="button" class="btn btn-gold" id="pdmBuyNowBtn">Order Now (Go to Cart)</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:0.85rem 0;">
+
+      <h3 style="color:var(--forest-green);font-size:1rem;margin-bottom:0.45rem;">Customer Ratings & Reviews</h3>
+      <div id="pdmReviewsList" style="margin-bottom:1rem;"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:0.85rem 0;">
+
+      <h3 style="color:var(--forest-green);font-size:1rem;margin-bottom:0.35rem;">Ask / Chat About This Product (পণ্য সম্পর্কে জিজ্ঞাসা ও চ্যাট)</h3>
+      <div id="pdmChatList" style="margin-bottom:0.7rem;"></div>
+      <form id="pdmChatForm">
+        <textarea id="pdmChatInput" rows="2" required placeholder="এই পণ্যটি সম্পর্কে আপনার কোনো প্রশ্ন বা জিজ্ঞাসা লিখুন..."></textarea>
+        <button type="submit" class="btn btn-forest" style="margin-top:0.5rem;">Send Question / Chat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PRODUCT MODAL (Admin) -->
+  <div id="editProductModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:600px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.7rem;">
+        <h2 style="color:var(--forest-green);font-size:1.1rem;">Edit Product & Stock Alert</h2>
+        <button type="button" class="btn btn-danger" id="closeEditProdModalBtn">✕</button>
+      </div>
+      <form id="editProductForm">
+        <input type="hidden" id="editProdId">
+        <div class="info-grid">
+          <div><label>Name (EN)</label><input type="text" id="editProdNameEn" required></div>
+          <div><label>Name (BN)</label><input type="text" id="editProdNameBn" required></div>
+          <div><label>Price (BDT)</label><input type="number" step="0.01" id="editProdPrice" required></div>
+          <div><label>Discount Price</label><input type="number" step="0.01" id="editProdDiscount"></div>
+          <div><label>Stock Qty</label><input type="number" id="editProdStock" required></div>
+          <div><label>Stock Alert Threshold (স্টক অ্যালার্ট সীমা)</label><input type="number" id="editProdAlertThreshold" min="0" required></div>
+        </div>
+
+        <label>Description (EN / BN)</label>
+        <textarea id="editProdDesc" rows="2" placeholder="পণ্য সম্পর্কে বিস্তারিত বিবরণ..."></textarea>
+
+        <label>Variations — Format: Label | Price | Stock (প্রতি লাইনে একটি ভেরিয়েশন)</label>
+        <textarea id="editProdVariationsText" rows="3" placeholder="500g | 540 | 25&#10;1kg | 1050 | 15"></textarea>
+
+        <label style="margin-top:0.6rem;display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+          <input type="checkbox" id="editProdPublished" style="width:auto;">
+          <span>Published</span>
+        </label>
+
+        <button type="submit" class="btn btn-forest" style="margin-top:0.85rem;width:100%;">Update Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RETURN REQUEST MODAL (24-Hour Post-Delivery Policy) -->
+  <div id="returnModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+        <h2 style="color:var(--forest-green);font-size:1.1rem;">24-Hour Return Policy Request</h2>
+        <button type="button" class="btn btn-danger" id="closeReturnModalBtn">✕</button>
+      </div>
+      <p style="font-size:0.82rem;opacity:0.85;margin-bottom:0.65rem;">
+        ডেলিভারি হওয়ার ২৪ ঘণ্টার মধ্যে নির্দিষ্ট কারণ ও ডকুমেন্টস/ছবির লিংক বা বিবরণসহ রিটার্ন রিকোয়েস্ট জমা দিন।
+      </p>
+      <form id="returnRequestForm">
+        <input type="hidden" id="retOrderId">
+        <input type="hidden" id="retOrderNumber">
+
+        <label>Order Number</label>
+        <input type="text" id="retOrderNumberDisplay" readonly style="background:#f3f4f6;">
+
+        <label>Return Reason (নির্দিষ্ট কারণ)</label>
+        <select id="retReason" required>
+          <option value="Damaged / Broken Product">Damaged / Broken Product (ক্ষতিগ্রস্ত বা ভাঙা পণ্য)</option>
+          <option value="Wrong Product Delivered">Wrong Product Delivered (ভুল পণ্য ডেলিভারি হয়েছে)</option>
+          <option value="Missing Item / Incomplete">Missing Item / Incomplete (পণ্যের অংশ কম বা অসম্পূর্ণ)</option>
+          <option value="Quality / Freshness Issue">Quality / Freshness Issue (মান বা সতেজতা সংক্রান্ত সমস্যা)</option>
+          <option value="Not as Described">Not as Described (বিবরণের সাথে অমিল)</option>
+        </select>
+
+        <label>Supporting Documents / Proof Link (ডকুমেন্টস বা ছবি/ভিডিও লিংক — ঐচ্ছিক)</label>
+        <input type="text" id="retDocUrl" placeholder="Google Drive / Photo / Video proof link or receipt note">
+
+        <label>Detailed Explanation (বিস্তারিত বিবরণ)</label>
+        <textarea id="retDetails" rows="3" required placeholder="সমস্যার বিস্তারিত লিখুন..."></textarea>
+
+        <button type="submit" class="btn btn-warn" style="margin-top:0.85rem;width:100%;padding:0.65rem;">
+          Submit Return Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW 2: DEDICATED CUSTOMER ACCOUNT & SETTINGS -->
   <div id="view-account" class="container" style="display:none;">
     <div class="panel-card" id="authCard">
       <div style="display:flex;gap:0.5rem;margin-bottom:0.8rem;flex-wrap:wrap;">
@@ -620,44 +878,82 @@ background: var(--white);
     </div>
 
     <div id="accountDashboard" style="display:none;">
-      <div class="panel-card">
+      <div class="panel-card" id="dedicatedCustomerSettingsCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <div>
+            <span class="badge" style="margin-bottom:0.35rem;display:inline-block;">Customer Account & Profile</span>
             <h2 id="profName">Member</h2>
             <div style="font-size:0.82rem;opacity:0.8;" id="profMeta"></div>
           </div>
-          <button type="button" class="btn" style="background:#e0e0e0;" id="logoutCustomerBtn">Logout</button>
-        </div>
-
-        <!-- Customer Settings Menu (Language switcher placed here) -->
-        <div style="background:var(--cream-white);border:1px solid var(--border);border-radius:10px;padding:0.8rem;margin-top:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-          <div>
-            <strong style="color:var(--forest-green);">Settings — Language (ভাষা সেটিংস)</strong>
-            <div style="font-size:0.78rem;opacity:0.8;">Choose storefront display language</div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="toggleEditProfileBtn">Edit My Info</button>
+            <button type="button" class="btn" style="background:#e0e0e0;" id="logoutCustomerBtn">Logout</button>
           </div>
-          <button type="button" class="btn btn-gold" id="langToggle">বাংলা</button>
         </div>
 
-        <form id="profileUpdateForm" style="margin-top:0.85rem;">
+        <div id="customerInfoSummaryBox" style="background:var(--cream-white);border:1px solid var(--border);border-radius:10px;padding:0.8rem;margin-top:0.85rem;font-size:0.85rem;">
+          <div><strong>Full Name:</strong> <span id="infoFullNameVal">—</span></div>
+          <div><strong>Phone:</strong> <span id="infoPhoneVal">—</span></div>
+          <div><strong>Email:</strong> <span id="infoEmailVal">—</span></div>
+        </div>
+
+        <form id="profileUpdateForm" style="display:none;margin-top:0.85rem;background:var(--cream-white);padding:0.85rem;border-radius:10px;border:1px solid var(--border);">
+          <strong style="color:var(--forest-green);font-size:0.88rem;">Update Customer Information</strong>
           <div class="info-grid">
             <div><label>Full Name</label><input type="text" id="editFullName" required></div>
             <div><label>Phone</label><input type="text" id="editPhone" required></div>
           </div>
-          <button type="submit" class="btn btn-forest" style="margin-top:0.75rem;">Save Profile</button>
+          <div style="display:flex;gap:0.45rem;margin-top:0.75rem;">
+            <button type="submit" class="btn btn-forest">Save Changes</button>
+            <button type="button" class="btn" style="background:#e5e7eb;" id="cancelEditProfileBtn">Cancel</button>
+          </div>
         </form>
-      </div>
 
-      <div class="panel-card">
-        <h3>Referral & Gift Rewards Hub</h3>
-        <div style="background:var(--cream-white);border:1px dashed var(--forest-green);padding:0.75rem;border-radius:10px;word-break:break-all;font-size:0.85rem;">
-          <div>Referral Code: <strong id="myRefCode">—</strong></div>
-          <div style="margin-top:0.25rem;">Referral Link: <span id="myRefLink">—</span></div>
+        <div style="background:var(--cream-white);border:1px solid var(--border);border-radius:10px;padding:0.8rem;margin-top:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--forest-green);">Language Settings (ভাষা সেটিংস)</strong>
+            <div style="font-size:0.78rem;opacity:0.8;">Switch between Bangla and English</div>
+          </div>
+          <button type="button" class="btn btn-gold" id="langToggle">বাংলা</button>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem;">
-          <button type="button" class="btn btn-gold" id="copyRefBtn">Copy Referral Link</button>
-          <button type="button" class="btn btn-forest" id="claimGiftBtn">Request Gift Claim</button>
+
+        <div style="background:var(--cream-white);border:1px dashed var(--forest-green);border-radius:10px;padding:0.85rem;margin-top:0.85rem;">
+          <strong style="color:var(--forest-green);font-size:0.9rem;">My Referral Option & Gift Rewards</strong>
+          <p style="font-size:0.8rem;opacity:0.82;margin-top:0.2rem;">
+            Share your referral code or link with friends to earn referrer gifts, while referred friends unlock a gift on their 4th qualifying order.
+          </p>
+          <div style="margin-top:0.5rem;word-break:break-all;font-size:0.84rem;">
+            <div>Referral Code: <strong id="myRefCode">—</strong></div>
+            <div style="margin-top:0.2rem;">Referral Link: <span id="myRefLink">—</span></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.65rem;">
+            <button type="button" class="btn btn-gold" id="copyRefBtn">Copy Referral Link</button>
+            <button type="button" class="btn btn-forest" id="claimGiftBtn">Request Gift Claim</button>
+          </div>
+          <div id="myRewardClaimsBox" style="margin-top:0.65rem;"></div>
         </div>
-        <div id="myRewardClaimsBox" style="margin-top:0.75rem;"></div>
+
+        <div style="margin-top:0.95rem;">
+          <strong style="color:var(--forest-green);font-size:0.9rem;">BHIVE MART Service & Policy Info</strong>
+          <div class="info-grid" style="margin-top:0.5rem;">
+            <div class="info-card" style="margin-bottom:0;">
+              <h3>Secure Shopping</h3>
+              <p style="font-size:0.84rem;">Protected accounts, transparent pricing, and cash on delivery convenience.</p>
+            </div>
+            <div class="info-card" style="margin-bottom:0;">
+              <h3>Fast Delivery</h3>
+              <p style="font-size:0.84rem;">Reliable Bagerhat local delivery and nationwide courier dispatch.</p>
+            </div>
+            <div class="info-card" style="margin-bottom:0;">
+              <h3>Customer Support</h3>
+              <p style="font-size:0.84rem;" id="acctSupportWaText">Direct assistance via WhatsApp hotline 01611110611.</p>
+            </div>
+            <div class="info-card" style="margin-bottom:0;">
+              <h3>24h Return & Easy Care</h3>
+              <p style="font-size:0.84rem;">24-hour post-delivery return policy with reason & proof, plus easy slip management.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="panel-card">
@@ -666,8 +962,12 @@ background: var(--white);
       </div>
 
       <div class="panel-card">
-        <h3>Saved Addresses</h3>
-        <form id="addAddressForm">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <h3 style="margin-bottom:0;">Saved Addresses</h3>
+          <button type="button" class="btn btn-gold" id="openAddAddressFormBtn">+ Add New Address</button>
+        </div>
+
+        <form id="addAddressForm" style="display:none;margin-top:0.6rem;background:var(--cream-white);padding:0.85rem;border-radius:10px;border:1px solid var(--border);">
           <div class="info-grid">
             <div><label>Label</label><input type="text" id="addrLabel" placeholder="Home / Office" required></div>
             <div><label>Recipient Name</label><input type="text" id="addrName" required></div>
@@ -682,19 +982,23 @@ background: var(--white);
             </div>
             <div><label>Street / Details</label><input type="text" id="addrStreet" required placeholder="House/Road/Bazar"></div>
           </div>
-          <button type="submit" class="btn btn-forest" style="margin-top:0.7rem;">Save Address</button>
+          <div style="display:flex;gap:0.45rem;margin-top:0.75rem;">
+            <button type="submit" class="btn btn-forest">Save Address</button>
+            <button type="button" class="btn" style="background:#e5e7eb;" id="cancelAddAddressFormBtn">Cancel</button>
+          </div>
         </form>
         <div id="myAddressesBox" style="margin-top:0.75rem;"></div>
       </div>
 
       <div class="panel-card">
-        <h3>My Orders (Order History)</h3>
+        <h3>My Orders & Delivery Slips</h3>
         <div id="customerOrdersBox" style="margin-top:0.5rem;">Loading orders...</div>
+        <div id="myReturnRequestsBox" style="margin-top:1rem;"></div>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 3: COMPLETE ADMIN DASHBOARD -->
+  <!-- VIEW 3: HIDDEN ADMIN DASHBOARD -->
   <div id="view-admin" class="container" style="display:none;">
     <div class="panel-card" id="adminLoginBox">
       <h2>Admin Sign In</h2>
@@ -715,7 +1019,7 @@ background: var(--white);
         <button type="button" class="btn btn-gold" id="admTabProds">Products</button>
         <button type="button" class="btn btn-forest" id="admTabOrders">Orders & Courier</button>
         <button type="button" class="btn btn-gold" id="admTabCourierApi">Courier API Setup</button>
-        <button type="button" class="btn btn-forest" id="admTabGifts">Gifts & Reviews</button>
+        <button type="button" class="btn btn-forest" id="admTabGifts">Gift 🎁</button>
         <button type="button" class="btn btn-gold" id="admTabSettings">Settings & Logs</button>
         <button type="button" class="btn" style="background:#e0e0e0;" id="admLogoutBtn">Logout</button>
       </div>
@@ -734,7 +1038,7 @@ background: var(--white);
       </div>
 
       <div class="panel-card" id="admSecCats" style="display:none;">
-        <h3>Dynamic Catalog Management</h3>
+        <h3>Dynamic Catalog Management (ক্যাটাগরি ও লোগো)</h3>
         <form id="catalogForm">
           <div class="info-grid">
             <div><label>Name (EN)</label><input type="text" id="catNameEn" required></div>
@@ -742,24 +1046,34 @@ background: var(--white);
             <div><label>Slug</label><input type="text" id="catSlug" required></div>
             <div><label>Order</label><input type="number" id="catOrder" value="10"></div>
           </div>
-          <label>Catalog Image</label>
+          <label>Catalog Logo / Image</label>
           <input type="file" id="catImageFile" accept="image/*">
           <button type="submit" class="btn btn-forest" style="margin-top:0.8rem;">Save Catalog</button>
         </form>
         <div id="adminCatalogList" style="margin-top:1rem;"></div>
       </div>
-      <!-- Add Product: 5 Individual Photo Slots (Android-friendly) + 1 Optional Video -->
+
       <div class="panel-card" id="admSecProds" style="display:none;">
-        <h3>Product Management (Max 5 Photos + 1 Optional Video)</h3>
+        <h3>Product Management (Description, Variations, Weight/Qty, Stock Alert & Media)</h3>
         <form id="productForm">
           <div class="info-grid">
             <div><label>Name (EN)</label><input type="text" id="prodNameEn" required></div>
             <div><label>Name (BN)</label><input type="text" id="prodNameBn" required></div>
             <div><label>Catalog</label><select id="prodCatalogId" required></select></div>
             <div><label>SKU (Optional)</label><input type="text" id="prodSku" placeholder="BHV-SKU-01"></div>
-            <div><label>Price (BDT)</label><input type="number" step="0.01" id="prodPrice" required></div>
+            <div><label>Base Price (BDT)</label><input type="number" step="0.01" id="prodPrice" required></div>
             <div><label>Discount Price</label><input type="number" step="0.01" id="prodDiscount"></div>
-            <div><label>Stock</label><input type="number" id="prodStock" value="10" required></div>
+            <div><label>Stock Qty (ওজন/পিস পরিমাণ)</label><input type="number" id="prodStock" value="10" required></div>
+            <div><label>Stock Alert Limit (স্টক অ্যালার্ট)</label><input type="number" id="prodAlertThreshold" value="5" min="0"></div>
+          </div>
+
+          <label>Product Description (পণ্যের নামের নিচে দেখানোর বর্ণনা)</label>
+          <textarea id="prodDesc" rows="2" placeholder="পণ্যটির গুণাগুণ, ওজন বা ব্যবহারবিধি লিখুন..."></textarea>
+
+          <div style="background:var(--cream-white);border:1px solid var(--border);border-radius:10px;padding:0.85rem;margin-top:0.75rem;">
+            <strong style="font-size:0.86rem;color:var(--forest-green);">Variations & Price by Weight/Piece (প্রতি লাইনে: নাম/ওজন/পিস | দাম | স্টক)</strong>
+            <div style="font-size:0.74rem;opacity:0.78;margin-bottom:0.3rem;">উদাহরণ: 500g | 540 | 20 অথবা 1 Pcs | 350 | 15</div>
+            <textarea id="prodVariationsText" rows="3" placeholder="500g | 540 | 20&#10;1kg | 1050 | 10"></textarea>
           </div>
 
           <div style="background:var(--cream-white);border:1px solid var(--border);border-radius:10px;padding:0.85rem;margin-top:0.75rem;">
@@ -862,21 +1176,26 @@ background: var(--white);
         <h3 style="margin-top:1.2rem;">Reward Claims</h3>
         <div id="adminClaimsList"></div>
 
+        <h3 style="margin-top:1.2rem;">24-Hour Return Requests</h3>
+        <div id="adminReturnsList"></div>
+
+        <h3 style="margin-top:1.2rem;">Product Questions & Chats</h3>
+        <div id="adminChatsList"></div>
+
         <h3 style="margin-top:1.2rem;">Customer Review Moderation</h3>
         <div id="adminReviewsList"></div>
       </div>
 
-      <!-- Website Settings: Logo Upload + Up to 10 Auto-Sliding Banners -->
       <div class="panel-card" id="admSecSettings" style="display:none;">
         <h3>Website Settings, Logo & 10 Auto-Sliding Banners</h3>
         <form id="websiteSettingsForm">
           <div class="info-grid">
             <div><label>Store Name</label><input type="text" id="setBrandName" required></div>
             <div><label>Tagline</label><input type="text" id="setTagline" required></div>
-            <div><label>Announcement Bar</label><input type="text" id="setAnnouncement" required></div>
-            <div><label>Delivery Note</label><input type="text" id="setDeliveryNote" required></div>
             <div><label>Hero Heading</label><input type="text" id="setHeroTitle" required></div>
-            <div><label>WhatsApp Number</label><input type="text" id="setWhatsapp" required></div>
+            <div><label>Business Location</label><input type="text" id="setLocation" required></div>
+            <div><label>Hotline / WhatsApp Number</label><input type="text" id="setWhatsapp" required></div>
+            <div><label>Facebook Page URL</label><input type="text" id="setFbUrl" required></div>
           </div>
 
           <label>Hero Description</label>
@@ -903,16 +1222,28 @@ background: var(--white);
           <button type="submit" id="saveSettingsBtn" class="btn btn-forest" style="margin-top:0.9rem;">Save All Settings</button>
         </form>
 
+        <div style="background:var(--cream-white);border:1px solid var(--border);border-radius:12px;padding:0.9rem;margin-top:1.25rem;">
+          <h3 style="margin-bottom:0.35rem;">📢 Send Website Update Notification</h3>
+          <p style="font-size:0.8rem;opacity:0.82;margin-bottom:0.5rem;">ওয়েবসাইটের যেকোনো নতুন আপডেট বা অফার নোটিফিকেশন ঘন্টায় পাঠান।</p>
+          <form id="adminBroadcastNotifForm">
+            <label>Notification Title</label>
+            <input type="text" id="admNotifTitle" required placeholder="e.g. নতুন অফার / সাইট আপডেট">
+            <label>Message</label>
+            <textarea id="admNotifBody" rows="2" required placeholder="বিস্তারিত আপডেট লিখুন..."></textarea>
+            <button type="submit" class="btn btn-gold" style="margin-top:0.7rem;">Send Notification</button>
+          </form>
+        </div>
+
         <h3 style="margin-top:1.3rem;">Recent Admin Activity Logs</h3>
         <div id="adminLogsBox"></div>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 4: CART & COD CHECKOUT -->
+  <!-- VIEW 4: CART, BEST SELLERS & COD CHECKOUT -->
   <div id="view-cart" class="container" style="display:none;">
     <div class="panel-card">
-      <h2>Shopping Cart</h2>
+      <h2>🛒 Shopping Cart</h2>
       <div id="cartItemsBox" style="margin-top:0.75rem;"></div>
       <div style="margin-top:1rem;font-size:0.95rem;">
         <div>Subtotal: ৳<span id="cartSubtotalVal">0</span></div>
@@ -921,6 +1252,13 @@ background: var(--white);
           Grand Total: ৳<span id="cartTotalVal">0</span>
         </div>
       </div>
+    </div>
+
+    <div class="panel-card">
+<div class="section-head" style="margin-bottom:0.75rem;">
+        <h3 style="margin-bottom:0;">🔥 বেশি বিক্রিত কিছু পণ্য (Best Selling Products)</h3>
+      </div>
+      <div class="grid-products" id="cartBestSellersGrid"></div>
     </div>
 
     <div class="panel-card" id="codCheckoutCard">
@@ -962,38 +1300,53 @@ background: var(--white);
     </div>
   </div>
 
-  <!-- Floating WhatsApp Button -->
-  <a class="wa-float" id="floatWaBtn" href="https://wa.me/8801611110611" target="_blank" rel="noopener noreferrer">
-    <span>WhatsApp: 01611110611</span>
+  <!-- Floating WhatsApp Logo Button (Connected to Page Hotline Number) -->
+  <a class="wa-float" id="floatWaBtn" href="https://wa.me/8801611110611" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Hotline WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.353.614 4.651 1.78 6.676L2.56 29.44l6.947-1.821A13.266 13.266 0 0 0 16 29.333C23.364 29.333 29.333 23.364 29.333 16S23.364 2.667 16 2.667zm0 24.427c-2.067 0-4.09-.556-5.855-1.608l-.42-.249-4.122 1.081 1.1-4.017-.273-.434A11.044 11.044 0 0 1 4.907 16c0-6.116 4.977-11.093 11.093-11.093S27.093 9.884 27.093 16 22.116 27.093 16 27.093zm6.084-8.308c-.333-.167-1.973-.973-2.279-1.085-.306-.111-.528-.167-.75.167-.222.333-.861 1.085-1.055 1.307-.195.222-.389.25-.722.083-.333-.167-1.407-.519-2.681-1.655-.991-.884-1.66-1.976-1.855-2.309-.195-.333-.021-.514.146-.68.15-.149.333-.389.5-.584.167-.195.222-.333.333-.556.111-.222.056-.417-.028-.584-.083-.167-.75-1.806-1.028-2.473-.271-.65-.546-.562-.75-.573-.194-.01-.417-.014-.639-.014s-.584.083-.889.417c-.306.333-1.167 1.14-1.167 2.781s1.195 3.226 1.361 3.448c.167.222 2.351 3.59 5.695 5.034.796.344 1.417.549 1.901.703.799.254 1.526.218 2.101.132.641-.096 1.973-.806 2.251-1.585.278-.778.278-1.445.195-1.584-.083-.139-.306-.222-.639-.389z"/>
+    </svg>
   </a>
 
   <!-- Footer -->
   <footer>
-     <div class="container" style="margin:0 auto;">
+    <div class="container" style="margin:0 auto;">
       <div class="info-grid" style="background:transparent;">
         <div>
           <strong style="font-size:1.08rem;color:var(--golden-beige);" id="footBrandName">BHIVE MART</strong>
           <p style="margin-top:0.35rem;opacity:0.9;" id="footTagline">SMART SHOPPING. BETTER LIVING.</p>
-          <p style="margin-top:0.35rem;opacity:0.8;" id="footLocation">Bagerhat, Bangladesh</p>
+          <p style="margin-top:0.35rem;opacity:0.8;" id="footLocation">Bagerhat Sadar, Bagerhat, Bangladesh</p>
         </div>
         <div>
           <strong style="color:var(--golden-beige);">Contact & Policies</strong>
-          <p style="margin-top:0.35rem;">WhatsApp: <a href="https://wa.me/8801611110611" target="_blank" rel="noopener noreferrer">01611110611</a></p>
+          <p style="margin-top:0.35rem;">Hotline / WhatsApp: <a id="footWaLink" href="https://wa.me/8801611110611" target="_blank" rel="noopener noreferrer">01611110611</a></p>
           <p style="margin-top:0.25rem;">Email: <a href="mailto:beehivemart24@gmail.com">beehivemart24@gmail.com</a></p>
-          <p style="margin-top:0.25rem;">Facebook: <a href="https://www.facebook.com/share/19tShQMVbS/" target="_blank" rel="noopener noreferrer">BHIVE MART Official Page</a></p>
-          <p style="margin-top:0.35rem;font-size:0.78rem;opacity:0.8;">Privacy Policy • Terms & Conditions • Return & Refund Policy</p>
+          <p style="margin-top:0.25rem;">Facebook: <a id="footFbLink" href="https://www.facebook.com/share/19tShQMVbS/" target="_blank" rel="noopener noreferrer">BHIVE MART Official Page</a></p>
+          <p style="margin-top:0.35rem;font-size:0.78rem;opacity:0.8;">24h Return Policy • Cash on Delivery • Privacy & Terms</p>
         </div>
       </div>
-      <p style="opacity:0.65;margin-top:1.5rem;font-size:0.78rem;">© 2026 BHIVE MART. All rights reserved.</p>
+      <p id="footerCopyrightTrigger" style="opacity:0.65;margin-top:1.5rem;font-size:0.78rem;cursor:pointer;user-select:none;">© 2026 BHIVE MART. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Bottom Navigation -->
-  <nav class="mobile-nav" style="display:flex;">
-    <button type="button" id="mobStoreBtn" class="active-mob">Store</button>
-    <button type="button" id="mobAccountBtn">Account</button>
-    <button type="button" id="mobAdminBtn">Admin</button>
-    <button type="button" id="mobCartBtn">Cart</button>
+  <!-- Bottom Icon Navigation -->
+  <nav class="mobile-nav">
+    <button type="button" id="mobHomeBtn" class="active-mob" aria-label="Home">
+      <span class="nav-ico">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" id="mobAccountBtn" aria-label="Customer Account">
+      <span class="nav-ico">👤</span>
+      <span>Account</span>
+    </button>
+    <button type="button" id="mobShareBtn" aria-label="Share & Referral">
+      <span class="nav-ico">🔗</span>
+      <span>Share</span>
+    </button>
+    <button type="button" id="mobCartBtn" aria-label="Cart">
+      <span class="nav-ico">🛒</span>
+      <span class="cart-badge-pill" id="mobCartBadge">0</span>
+      <span>Cart</span>
+    </button>
   </nav>
 
   <script type="module">
@@ -1002,6 +1355,16 @@ background: var(--white);
     const SUPABASE_URL = 'https://vhvkdmvsgjvwhoomvqtm.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_TQaWxFVZgMoOwonAmwCD-w_F5hME9YD';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const DEFAULT_BRAND = {
+      brand_name: 'BHIVE MART',
+      tagline: 'SMART SHOPPING. BETTER LIVING.',
+      hero_title: 'Smart Shopping. Better Living.',
+      hero_subtitle: 'Trusted Smart Gadgets, Home Appliances, and Fresh Food Items—crafted for everyday comfort and automated customer rewards.',
+      business_location: 'Bagerhat Sadar, Bagerhat, Bangladesh',
+      whatsapp_number: '01611110611',
+      facebook_url: 'https://www.facebook.com/share/19tShQMVbS/'
+    };
 
     const BD_LOCATIONS = {
       "Bagerhat (বাগেরহাট)": ["Bagerhat Sadar", "Fakirhat", "Mollahat", "Chitalmari", "Kachua", "Rampal", "Mongla", "Morrelganj", "Sharankhola"],
@@ -1034,11 +1397,17 @@ background: var(--white);
       redx: { name: 'RedX', defaultUrl: 'https://openapi.redx.com.bd/v1.0.0-beta' }
     };
 
+    const NOTIF_STORAGE_KEY = 'bhive_notifications_v1';
+    const READ_IDS_KEY = 'bhive_read_notif_ids_v1';
+    const CART_48H_KEY = 'bhive_cart_48h_last_notif_v1';
+    const EXTRA_PROD_META_KEY = 'bhive_prod_extra_meta_v1';
+
     let lang = localStorage.getItem('bhive_lang') || 'en';
     let allCatalogs = [];
     let allProducts = [];
     let allOrders = [];
     let allCourierBookings = [];
+    let allNotifications = [];
     let courierConfigs = {};
     let currentBanners = [];
     let currentLogoUrl = '';
@@ -1046,6 +1415,8 @@ background: var(--white);
     let bannerTimer = null;
     let selectedCatalogId = null;
     let activeOrderFolder = 'active';
+    let activeModalProduct = null;
+    let selectedModalVariation = null;
 
     const showMsg = (text, isErr = false) => {
       const box = document.getElementById('globalMsg');
@@ -1062,15 +1433,257 @@ background: var(--white);
           action_text: actionText
         });
       } catch (_) {}
-    };
+      };
 
+    // --- PRODUCT EXTRA META (Description, Variations, Stock Alert Threshold) ---
+    function getExtraProdMetaMap() {
+      return JSON.parse(localStorage.getItem(EXTRA_PROD_META_KEY) || '{}');
+    }
+
+    function saveExtraProdMeta(prodId, metaObj) {
+      const map = getExtraProdMetaMap();
+      map[prodId] = { ...(map[prodId] || {}), ...metaObj };
+      localStorage.setItem(EXTRA_PROD_META_KEY, JSON.stringify(map));
+    }
+
+    function parseVariationsText(text) {
+      if (!text || !text.trim()) return [];
+      return text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line, i) => {
+          const parts = line.split('|').map((s) => s.trim());
+          const label = parts[0] || `Option ${i + 1}`;
+          const price = Number(parts[1] || 0);
+          const stock = parts[2] !== undefined && parts[2] !== '' ? Number(parts[2]) : null;
+          return { label, price, stock };
+        })
+        .filter((v) => v.price > 0);
+    }
+
+    function formatVariationsToText(vars) {
+      if (!Array.isArray(vars) || !vars.length) return '';
+      return vars.map((v) => `${v.label} | ${v.price}${v.stock !== null && v.stock !== undefined ? ` | ${v.stock}` : ''}`).join('\n');
+    }
+
+    function enrichProduct(p) {
+      const localMap = getExtraProdMetaMap()[p.id] || {};
+      const description = p.description || p.description_bn || localMap.description || '';
+      const variations = Array.isArray(p.variations) && p.variations.length
+        ? p.variations
+        : (Array.isArray(localMap.variations) ? localMap.variations : []);
+      const alertThreshold = Number(
+        p.stock_alert_threshold ?? localMap.alertThreshold ?? 5
+      );
+      return {
+        ...p,
+        description,
+        variations,
+        alertThreshold
+      };
+    }
+
+    function isLowStock(prod) {
+      if (Array.isArray(prod.variations) && prod.variations.length) {
+        return prod.variations.some((v) => v.stock !== null && v.stock !== undefined && Number(v.stock) <= prod.alertThreshold);
+      }
+      return Number(prod.stock_qty) <= prod.alertThreshold;
+    }
+
+    // --- NOTIFICATION SYSTEM ---
+    function getReadIds() {
+      return JSON.parse(localStorage.getItem(READ_IDS_KEY) || '[]');
+    }
+
+    function saveReadIds(ids) {
+      localStorage.setItem(READ_IDS_KEY, JSON.stringify(Array.from(new Set(ids))));
+    }
+
+    function getLocalNotifs() {
+      return JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || '[]');
+    }
+
+    function saveLocalNotifs(list) {
+      localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(list.slice(0, 60)));
+    }
+
+    function triggerBrowserNotif(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body }); } catch (_) {}
+      }
+    }
+
+    async function pushNotification({ title, message, type = 'update', targetUserId = null }) {
+      const entry = {
+        id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title,
+        message,
+        type,
+        target_user_id: targetUserId,
+        created_at: new Date().toISOString()
+      };
+
+      const localList = getLocalNotifs();
+      localList.unshift(entry);
+      saveLocalNotifs(localList);
+
+      try {
+        await supabase.from('notifications').insert({
+          title,
+          message,
+          type,
+          target_user_id: targetUserId
+        });
+      } catch (_) {}
+
+      triggerBrowserNotif(title, message);
+      await loadNotifications();
+    }
+
+    async function loadNotifications() {
+      let dbNotifs = [];
+      try {
+        const { data, error } = await supabase
+          .from('notifications')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(40);
+        if (!error && Array.isArray(data)) dbNotifs = data;
+      } catch (_) {}
+
+      const mergedMap = new Map();
+      [...dbNotifs, ...getLocalNotifs()].forEach((n) => {
+        const key = String(n.id || `${n.title}-${n.created_at}`);
+        if (!mergedMap.has(key)) mergedMap.set(key, { ...n, _nid: key });
+      });
+
+      allNotifications = Array.from(mergedMap.values()).sort(
+        (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
+      );
+
+      const readIds = new Set(getReadIds());
+      const unreadCount = allNotifications.filter((n) => !readIds.has(n._nid)).length;
+      document.getElementById('notifUnreadCount').textContent = unreadCount;
+      renderNotificationsList();
+    }
+
+    function renderNotificationsList() {
+      const box = document.getElementById('notifListBox');
+      if (!box) return;
+      if (!allNotifications.length) {
+        box.innerHTML = '<p style="font-size:0.85rem;opacity:0.8;">কোনো নোটিফিকেশন নেই।</p>';
+        return;
+      }
+      const readIds = new Set(getReadIds());
+      box.innerHTML = allNotifications.map((n) => {
+        const isUnread = !readIds.has(n._nid);
+        const timeStr = n.created_at ? new Date(n.created_at).toLocaleString() : '';
+        return `
+          <div class="notif-card ${isUnread ? 'unread' : ''}" data-nid="${n._nid}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <strong style="color:var(--forest-green);font-size:0.9rem;">${n.title}</strong>
+              <span class="badge">${n.type || 'Update'}</span>
+            </div>
+            <p style="font-size:0.84rem;margin-top:0.25rem;">${n.message}</p>
+            <div style="font-size:0.72rem;opacity:0.7;margin-top:0.3rem;">${timeStr} ${isUnread ? '• Unread' : ''}</div>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.notif-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const nid = card.getAttribute('data-nid');
+          const ids = getReadIds();
+          if (!ids.includes(nid)) {
+            ids.push(nid);
+            saveReadIds(ids);
+            loadNotifications();
+          }
+        });
+      });
+    }
+
+    function checkCart48HourReminder() {
+      const cart = getCart();
+      if (!cart.length) {
+        localStorage.removeItem(CART_48H_KEY);
+        return;
+      }
+      const lastSent = Number(localStorage.getItem(CART_48H_KEY) || 0);
+      const now = Date.now();
+      const fortyEightHoursMs = 48 * 60 * 60 * 1000;
+
+      if (!lastSent) {
+        localStorage.setItem(CART_48H_KEY, String(now));
+        return;
+      }
+      if (now - lastSent >= fortyEightHoursMs) {
+        localStorage.setItem(CART_48H_KEY, String(now));
+        const names = cart.map((i) => i.name_en).join(', ');
+        pushNotification({
+          title: '🛒 কার্টে থাকা পণ্যের রিমাইন্ডার (৪৮ ঘণ্টা)',
+          message: `আপনার কার্টে এই পণ্যগুলো অপেক্ষা করছে: ${names}। দ্রুত অর্ডার সম্পন্ন করুন!`,
+          type: 'Cart 48h'
+        });
+      }
+    }
+
+    // --- CART & ORDER HELPERS ---
     const getCart = () => JSON.parse(localStorage.getItem('bhive_cart') || '[]');
     const getDeliveryCharge = () => Number(document.getElementById('codZone')?.value || 60);
 
     const saveCart = (c) => {
       localStorage.setItem('bhive_cart', JSON.stringify(c));
-      document.getElementById('cartCount').textContent = c.reduce((s, i) => s + Number(i.qty || 0), 0);
+      if (c.length && !localStorage.getItem(CART_48H_KEY)) {
+        localStorage.setItem(CART_48H_KEY, String(Date.now()));
+      } else if (!c.length) {
+        localStorage.removeItem(CART_48H_KEY);
+      }
+      const totalQty = c.reduce((s, i) => s + Number(i.qty || 0), 0);
+      document.getElementById('mobCartBadge').textContent = totalQty;
       renderCart();
+    };
+
+    const getEffectivePriceAndStock = (prod, variation = null) => {
+      if (variation && Number(variation.price) > 0) {
+        return {
+          price: Number(variation.price),
+          oldPrice: null,
+          stock: variation.stock !== null && variation.stock !== undefined ? Number(variation.stock) : Number(prod.stock_qty || 0),
+          varLabel: variation.label
+        };
+      }
+      const hasDisc = prod.discount_price !== null && prod.discount_price > 0 && Number(prod.discount_price) < Number(prod.base_price);
+      return {
+        price: hasDisc ? Number(prod.discount_price) : Number(prod.base_price),
+        oldPrice: hasDisc ? Number(prod.base_price) : null,
+        stock: Number(prod.stock_qty || 0),
+        varLabel: null
+      };
+    };
+
+    const addProductToCart = (prod, variation = null) => {
+      if (!prod) return;
+      const chosenVar = variation || (Array.isArray(prod.variations) && prod.variations.length ? prod.variations[0] : null);
+      const { price, stock, varLabel } = getEffectivePriceAndStock(prod, chosenVar);
+      const cartKey = varLabel ? `${prod.id}::${varLabel}` : prod.id;
+      const displayName = varLabel ? `${prod.name_en} (${varLabel})` : prod.name_en;
+
+      const cart = getCart();
+      const ex = cart.find((i) => (i.cartKey || i.id) === cartKey);
+      if (ex) {
+        if (ex.qty + 1 > Math.max(stock, 1)) {
+          showMsg('Reached available stock limit.', true);
+          return false;
+        }
+        ex.qty += 1;
+      } else {
+        cart.push({ id: prod.id, cartKey, variation: varLabel, name_en: displayName, name_bn: varLabel ? `${prod.name_bn || prod.name_en} (${varLabel})` : prod.name_bn, price, qty: 1 });
+      }
+      saveCart(cart);
+      showMsg(`Added to cart${varLabel ? ` (${varLabel})` : ''}!`);
+      return true;
     };
 
     function bindDistrictUpazila(distId, upaId, onDistrictChange) {
@@ -1104,13 +1717,187 @@ background: var(--white);
         document.getElementById('view-' + v).style.display = v === viewName ? 'block' : 'none';
       });
       document.getElementById('storeSearchBar').style.display = viewName === 'store' ? 'flex' : 'none';
-      document.getElementById('mobStoreBtn').classList.toggle('active-mob', viewName === 'store');
+      document.getElementById('mobHomeBtn').classList.toggle('active-mob', viewName === 'store');
       document.getElementById('mobAccountBtn').classList.toggle('active-mob', viewName === 'account');
-      document.getElementById('mobAdminBtn').classList.toggle('active-mob', viewName === 'admin');
       document.getElementById('mobCartBtn').classList.toggle('active-mob', viewName === 'cart');
       if (viewName === 'account') loadCustomerAccount();
       if (viewName === 'admin') checkAdminAuth();
-      if (viewName === 'cart') renderCart();
+      if (viewName === 'cart') {
+        renderCart();
+        renderCartBestSellers();
+      }
+    }
+
+    function setupSecretAdminTriggers() {
+      const bindFiveTap = (el) => {
+        if (!el) return;
+        let clickCount = 0;
+        let resetTimer = null;
+        el.addEventListener('click', () => {
+          clickCount += 1;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => { clickCount = 0; }, 1600);
+          if (clickCount === 5) {
+            clickCount = 0;
+            switchView('admin');
+            showMsg('Admin access unlocked.');
+          }
+        });
+      };
+
+      bindFiveTap(document.getElementById('headerBrandTitle'));
+      bindFiveTap(document.getElementById('footerCopyrightTrigger'));
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          switchView('admin');
+          showMsg('Admin panel opened via shortcut.');
+        }
+      });
+    }
+
+    async function openShareModal() {
+      const modal = document.getElementById('shareModal');
+      const urlInput = document.getElementById('shareUrlInput');
+      const refNote = document.getElementById('shareRefCodeNote');
+      const loginHint = document.getElementById('shareLoginHint');
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        const prof = await ensureProfileAndReferral(session);
+        const code = prof?.referral_code || '';
+        const refLink = code ? `${baseUrl}?ref=${encodeURIComponent(code)}` : baseUrl;
+        urlInput.value = refLink;
+        refNote.textContent = code ? `Your Referral Code: ${code}` : '';
+        loginHint.innerHTML = 'আপনার রেফারেল লিংকটি প্রস্তুত। কপি বা শেয়ার করে বন্ধুদের আমন্ত্রণ জানান!';
+      } else {
+        urlInput.value = baseUrl;
+        refNote.textContent = 'Website Link (Login to get your personal Referral Code)';
+        loginHint.innerHTML = `<button type="button" class="btn btn-forest" id="shareGoLoginBtn" style="margin-top:0.35rem;">Login / Register for Personal Referral Link</button>`;
+        const goLogin = document.getElementById('shareGoLoginBtn');
+        if (goLogin) {
+          goLogin.addEventListener('click', () => {
+            modal.style.display = 'none';
+            switchView('account');
+            });
+        }
+      }
+      modal.style.display = 'flex';
+    }
+
+    function updateProductDetailPriceUI(prod, variation) {
+      const { price, oldPrice, stock } = getEffectivePriceAndStock(prod, variation);
+      document.getElementById('pdmPriceRow').innerHTML = `
+        <span>৳${price.toFixed(0)}</span>
+        ${oldPrice ? `<span class="old-price">৳${oldPrice.toFixed(0)}</span>` : ''}
+      `;
+      document.getElementById('pdmMeta').textContent =
+        `Stock: ${stock} ${variation?.label ? `• Option: ${variation.label}` : ''} ${prod.sku ? `• SKU: ${prod.sku}` : ''}`;
+    }
+
+    async function openProductDetailsModal(productId) {
+      const prod = allProducts.find((p) => p.id === productId);
+      if (!prod) return;
+      activeModalProduct = prod;
+      selectedModalVariation = Array.isArray(prod.variations) && prod.variations.length ? prod.variations[0] : null;
+
+      const modal = document.getElementById('productDetailModal');
+      const title = lang === 'bn' ? (prod.name_bn || prod.name_en) : prod.name_en;
+      const imgs = Array.isArray(prod.images) ? prod.images : [];
+
+      document.getElementById('pdmTitle').textContent = title;
+      const descBox = document.getElementById('pdmDescription');
+      if (prod.description) {
+        descBox.textContent = prod.description;
+        descBox.style.display = 'block';
+      } else {
+        descBox.style.display = 'none';
+      }
+
+      const varWrap = document.getElementById('pdmVariationsWrap');
+      if (Array.isArray(prod.variations) && prod.variations.length) {
+        varWrap.innerHTML = `
+          <div style="font-size:0.82rem;font-weight:700;margin-bottom:0.35rem;color:var(--forest-green);">Select Variation (ওজন / পিস / প্যাকেজ):</div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" id="pdmVarButtons">
+            ${prod.variations.map((v, idx) => `
+              <button type="button" class="var-pill-btn ${idx === 0 ? 'active-var' : ''}" data-var-idx="${idx}">
+                ${v.label} — ৳${v.price}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        varWrap.querySelectorAll('[data-var-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            varWrap.querySelectorAll('[data-var-idx]').forEach((b) => b.classList.remove('active-var'));
+            btn.classList.add('active-var');
+            const vObj = prod.variations[Number(btn.getAttribute('data-var-idx'))];
+            selectedModalVariation = vObj;
+            updateProductDetailPriceUI(prod, vObj);
+          });
+        });
+      } else {
+        varWrap.innerHTML = '';
+      }
+
+      updateProductDetailPriceUI(prod, selectedModalVariation);
+
+      const mainMedia = document.getElementById('pdmMainMedia');
+      const thumbsBox = document.getElementById('pdmThumbs');
+
+      const showLargeImg = (url) => {
+        mainMedia.innerHTML = url
+          ? `<img src="${url}" alt="${title}">`
+          : `<div style="padding:2rem;">No Image Available</div>`;
+      };
+      const showLargeVideo = (url) => {
+        mainMedia.innerHTML = `<video src="${url}" controls autoplay playsinline></video>`;
+      };
+
+      showLargeImg(imgs[0] || '');
+      thumbsBox.innerHTML = imgs.map((u, i) => `<img src="${u}" data-pdm-img="${u}" alt="Photo ${i + 1}">`).join('') +
+        (prod.video_url ? `<button type="button" class="btn btn-gold" id="pdmPlayVideoBtn">▶ Watch Video</button>` : '');
+
+      thumbsBox.querySelectorAll('[data-pdm-img]').forEach((imgEl) => {
+        imgEl.addEventListener('click', () => showLargeImg(imgEl.getAttribute('data-pdm-img')));
+      });
+      const vidBtn = document.getElementById('pdmPlayVideoBtn');
+      if (vidBtn && prod.video_url) {
+        vidBtn.addEventListener('click', () => showLargeVideo(prod.video_url));
+      }
+
+      modal.style.display = 'flex';
+
+      const [{ data: revs }, { data: chats }] = await Promise.all([
+        supabase.from('product_reviews').select('*').eq('product_id', prod.id).eq('is_approved', true).order('created_at', { ascending: false }),
+        supabase.from('product_inquiries').select('*').eq('product_id', prod.id).order('created_at', { ascending: true })
+      ]);
+
+      const revList = revs || [];
+      if (revList.length) {
+        const avg = (revList.reduce((s, r) => s + Number(r.rating || 0), 0) / revList.length).toFixed(1);
+        document.getElementById('pdmRatingSummary').textContent = `${avg} ★ (${revList.length} Reviews)`;
+        document.getElementById('pdmReviewsList').innerHTML = revList.map((r) => `
+          <div class="chat-bubble-box">
+            <div style="display:flex;justify-content:space-between;"><strong>${r.reviewer_name}</strong><span class="badge">${'★'.repeat(r.rating)}</span></div>
+            <div style="margin-top:0.25rem;">${r.comment}</div>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById('pdmRatingSummary').textContent = 'No ratings yet';
+        document.getElementById('pdmReviewsList').innerHTML = '<p style="font-size:0.84rem;opacity:0.75;">No approved reviews for this product yet.</p>';
+      }
+
+      const chatList = chats || [];
+      document.getElementById('pdmChatList').innerHTML = !chatList.length
+        ? '<p style="font-size:0.84rem;opacity:0.75;">No questions asked yet. Ask anything about this product below.</p>'
+        : chatList.map((c) => `
+          <div class="chat-bubble-box">
+            <div><strong>${c.sender_name}:</strong> ${c.message}</div>
+            ${c.admin_reply ? `<div class="chat-reply-tag">BHIVE Support: ${c.admin_reply}</div>` : ''}
+          </div>
+        `).join('');
     }
 
     function renderBannerSlider() {
@@ -1120,7 +1907,7 @@ background: var(--white);
 
       const list = Array.isArray(currentBanners) && currentBanners.length
         ? currentBanners.slice(0, 10)
-        : ['assets/website-logo.png'];
+        : ['assets/company-logo.png'];
 
       if (bannerIndex >= list.length) bannerIndex = 0;
 
@@ -1160,7 +1947,7 @@ background: var(--white);
         currentBanners.map((url, idx) => `
           <div class="list-item">
             <div style="display:flex;align-items:center;gap:0.6rem;">
-              <img src="${url}" alt="Banner ${idx + 1}" style="width:68px;height:40px;object-fit:cover;border-radius:6px;">
+              <img src="${url}" alt="Banner ${idx + 1}" style="width:76px;height:42px;object-fit:contain;background:#f3f1e6;border-radius:6px;">
               <span style="font-size:0.82rem;">Banner #${idx + 1}</span>
             </div>
             <button type="button" class="btn btn-danger" data-rem-banner="${idx}">Remove</button>
@@ -1183,18 +1970,15 @@ background: var(--white);
     }
 
     function applySettingsToUI(s) {
-      if (!s) return;
-      document.getElementById('annText').textContent = s.announcement_text || 'Welcome to BHIVE MART';
-      document.getElementById('freeDelNote').textContent = s.free_delivery_note || 'Cash on Delivery';
-      document.getElementById('headerBrandTitle').textContent = s.brand_name || 'BHIVE MART';
-      document.getElementById('headerBrandTag').textContent = s.tagline || 'SMART SHOPPING. BETTER LIVING.';
-      document.getElementById('heroTitleEl').textContent = s.hero_title || 'Smart Shopping. Better Living.';
-      document.getElementById('heroSubEl').textContent = s.hero_subtitle || '';
-      document.getElementById('footBrandName').textContent = s.brand_name || 'BHIVE MART';
-      document.getElementById('footTagline').textContent = s.tagline || 'SMART SHOPPING. BETTER LIVING.';
-      document.getElementById('footLocation').textContent = s.business_location || 'Bagerhat, Bangladesh';
+      const cfg = { ...DEFAULT_BRAND, ...(s || {}) };
+      document.title = `${cfg.brand_name} — ${cfg.tagline}`;
+      document.getElementById('headerBrandTitle').textContent = cfg.brand_name;
+      document.getElementById('headerBrandTag').textContent = cfg.tagline;
+      document.getElementById('footBrandName').textContent = cfg.brand_name;
+      document.getElementById('footTagline').textContent = cfg.tagline;
+      document.getElementById('footLocation').textContent = cfg.business_location;
 
-      if (s.logo_url) {
+      if (s?.logo_url) {
         currentLogoUrl = s.logo_url;
         const logoImg = document.getElementById('headerLogoImg');
         logoImg.src = s.logo_url;
@@ -1202,34 +1986,36 @@ background: var(--white);
         if (logoImg.nextElementSibling) logoImg.nextElementSibling.style.display = 'none';
       }
 
-      currentBanners = Array.isArray(s.hero_banners) ? s.hero_banners.slice(0, 10) : [];
+      currentBanners = Array.isArray(s?.hero_banners) ? s.hero_banners.slice(0, 10) : [];
       renderBannerSlider();
       renderAdminBannerList();
 
-      if (s.whatsapp_number) {
-        const cleanWa = s.whatsapp_number.replace(/[^0-9]/g, '');
-        const waHref = `https://wa.me/${cleanWa.startsWith('880') ? cleanWa : '880' + cleanWa.replace(/^0/, '')}`;
-        document.getElementById('topWaNum').textContent = s.whatsapp_number;
-        document.getElementById('topWaLink').href = waHref;
-        document.getElementById('heroWaBtn').href = waHref;
-        document.getElementById('floatWaBtn').href = waHref;
-      }
+      const hotlineNum = (cfg.whatsapp_number || '01611110611').trim();
+      const cleanWa = hotlineNum.replace(/[^0-9]/g, '');
+      const waHref = `https://wa.me/${cleanWa.startsWith('880') ? cleanWa : '880' + cleanWa.replace(/^0/, '')}`;
+      document.getElementById('floatWaBtn').href = waHref;
+      document.getElementById('floatWaBtn').title = `Hotline WhatsApp: ${hotlineNum}`;
+      document.getElementById('footWaLink').href = waHref;
+      document.getElementById('footWaLink').textContent = hotlineNum;
+      document.getElementById('acctSupportWaText').textContent = `Direct assistance via WhatsApp hotline ${hotlineNum}.`;
+      document.getElementById('footFbLink').href = cfg.facebook_url || DEFAULT_BRAND.facebook_url;
 
-      document.getElementById('setBrandName').value = s.brand_name || 'BHIVE MART';
-      document.getElementById('setTagline').value = s.tagline || 'SMART SHOPPING. BETTER LIVING.';
-      document.getElementById('setAnnouncement').value = s.announcement_text || '';
-      document.getElementById('setDeliveryNote').value = s.free_delivery_note || '';
-      document.getElementById('setHeroTitle').value = s.hero_title || '';
-      document.getElementById('setHeroSub').value = s.hero_subtitle || '';
-      document.getElementById('setWhatsapp').value = s.whatsapp_number || '01611110611';
+      document.getElementById('setBrandName').value = cfg.brand_name;
+      document.getElementById('setTagline').value = cfg.tagline;
+      document.getElementById('setHeroTitle').value = cfg.hero_title;
+      document.getElementById('setHeroSub').value = cfg.hero_subtitle;
+      document.getElementById('setLocation').value = cfg.business_location;
+      document.getElementById('setWhatsapp').value = hotlineNum;
+      document.getElementById('setFbUrl').value = cfg.facebook_url || DEFAULT_BRAND.facebook_url;
     }
 
     function renderCategoryStrip() {
       const strip = document.getElementById('headerCatStrip');
-      strip.innerHTML = `<button type="button" class="cat-chip ${!selectedCatalogId ? 'active' : ''}" data-cat-chip="">${lang === 'bn' ? 'সব ট্রেন্ডিং' : 'All Trending'}</button>` +
+      strip.innerHTML = `<button type="button" class="cat-box-card ${!selectedCatalogId ? 'active' : ''}" data-cat-chip="">${lang === 'bn' ? 'সব ট্রেন্ডিং' : 'All Trending'}</button>` +
         allCatalogs.map((cat) => {
           const title = lang === 'bn' ? (cat.name_bn || cat.name_en) : cat.name_en;
-          return `<button type="button" class="cat-chip ${selectedCatalogId === cat.id ? 'active' : ''}" data-cat-chip="${cat.id}">${title}</button>`;
+          const logoHtml = cat.image_url ? `<img src="${cat.image_url}" alt="${title}">` : '';
+          return `<button type="button" class="cat-box-card ${selectedCatalogId === cat.id ? 'active' : ''}" data-cat-chip="${cat.id}">${logoHtml}<span>${title}</span></button>`;
         }).join('');
 
       strip.querySelectorAll('[data-cat-chip]').forEach((chip) => {
@@ -1241,100 +2027,69 @@ background: var(--white);
       });
     }
 
-    function renderProducts() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const sortBy = document.getElementById('sortSelect').value;
-      document.getElementById('trendingHeading').textContent = lang === 'bn' ? 'ট্রেন্ডিং পণ্যসমূহ' : 'Trending Products';
+    function buildProductCardHtml(p) {
+      const firstVar = Array.isArray(p.variations) && p.variations.length ? p.variations[0] : null;
+      const { price, oldPrice, stock } = getEffectivePriceAndStock(p, firstVar);
+      const imgs = Array.isArray(p.images) ? p.images : [];
+      const img = imgs[0] || '';
+      const title = lang === 'bn' ? (p.name_bn || p.name_en) : p.name_en;
+      const stockText = stock > 0 ? `Stock: ${stock}${firstVar ? ` (${firstVar.label})` : ''}` : 'Out of Stock';
+      const mediaBadge = p.video_url ? 'Video + Photo' : (imgs.length > 1 ? `${imgs.length} Photos` : '');
 
-      let filtered = allProducts.filter((p) => {
-        const matchCat = !selectedCatalogId || p.catalog_id === selectedCatalogId;
-        const matchQuery = !q || (p.name_en || '').toLowerCase().includes(q) || (p.name_bn || '').toLowerCase().includes(q);
-        return matchCat && matchQuery;
-      });
+      const thumbsHtml = imgs.length > 1
+        ? `<div class="thumb-strip">${imgs.map((u) => `<img src="${u}" data-swap-target="main-img-${p.id}" alt="thumb">`).join('')}</div>`
+        : '';
 
-      const effectivePrice = (p) => {
-        const hasDisc = p.discount_price !== null && p.discount_price > 0 && Number(p.discount_price) < Number(p.base_price);
-        return hasDisc ? Number(p.discount_price) : Number(p.base_price);
-      };
+      const descHtml = p.description
+        ? `<div class="product-desc-short">${p.description}</div>`
+        : '';
 
-      if (sortBy === 'price_asc') filtered.sort((a, b) => effectivePrice(a) - effectivePrice(b));
-      else if (sortBy === 'price_desc') filtered.sort((a, b) => effectivePrice(b) - effectivePrice(a));
-
-      document.getElementById('reviewProductId').innerHTML = allProducts.map((p) =>
-        `<option value="${p.id}">${lang === 'bn' ? (p.name_bn || p.name_en) : p.name_en}</option>`
-      ).join('');
-
-      const grid = document.getElementById('productGrid');
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="product-card"><div class="product-body">No trending products found.</div></div>`;
-        return;
-      }
-      grid.innerHTML = filtered.map((p) => {
-        const hasDisc = p.discount_price !== null && p.discount_price > 0 && Number(p.discount_price) < Number(p.base_price);
-        const price = hasDisc ? Number(p.discount_price) : Number(p.base_price);
-        const imgs = Array.isArray(p.images) ? p.images : [];
-        const img = imgs[0] || '';
-        const title = lang === 'bn' ? (p.name_bn || p.name_en) : p.name_en;
-        const stockText = Number(p.stock_qty) > 0 ? `Stock: ${p.stock_qty}` : 'Out of Stock';
-        const mediaBadge = p.video_url ? 'Video + Photo' : (imgs.length > 1 ? `${imgs.length} Photos` : '');
-
-        const thumbsHtml = imgs.length > 1
-          ? `<div class="thumb-strip">${imgs.map((u) => `<img src="${u}" data-swap-target="main-img-${p.id}" alt="thumb">`).join('')}</div>`
-          : '';
-
-        return `
-          <div class="product-card">
-            <div class="product-img">
-              ${img ? `<img id="main-img-${p.id}" src="${img}" alt="${title}" loading="lazy">` : `<span>BHIVE MART</span>`}
-              ${mediaBadge ? `<span class="media-pill-tag">${mediaBadge}</span>` : ''}
+      return `
+        <div class="product-card">
+          <div class="product-img" data-open-detail="${p.id}">
+            ${img ? `<img id="main-img-${p.id}" src="${img}" alt="${title}" loading="lazy">` : `<span>BHIVE MART</span>`}
+            ${mediaBadge ? `<span class="media-pill-tag">${mediaBadge}</span>` : ''}
+          </div>
+          <div class="product-body">
+            ${thumbsHtml}
+            <div class="product-title" data-open-detail="${p.id}">${title}</div>
+            ${descHtml}
+            <div class="product-meta">${stockText}</div>
+            <div class="price-row">
+              <span>৳${price.toFixed(0)}</span>
+              ${oldPrice ? `<span class="old-price">৳${oldPrice.toFixed(0)}</span>` : ''}
             </div>
-            <div class="product-body">
-              ${thumbsHtml}
-              <div class="product-title">${title}</div>
-              <div class="product-meta">${stockText}</div>
-              ${p.video_url ? `<video src="${p.video_url}" controls preload="metadata" style="width:100%;max-height:95px;border-radius:6px;margin-bottom:0.45rem;background:#000;"></video>` : ''}
-              <div class="price-row">
-                <span>৳${price.toFixed(0)}</span>
-                ${hasDisc ? `<span class="old-price">৳${Number(p.base_price).toFixed(0)}</span>` : ''}
-              </div>
-              <div class="card-btns">
-                <button class="btn-add" data-add-prod="${p.id}" type="button" ${Number(p.stock_qty) <= 0 ? 'disabled' : ''}>${lang === 'bn' ? 'কার্ট' : 'Add to Cart'}</button>
-                <button class="btn-wish" data-wish-prod="${p.id}" type="button" title="Save to Wishlist">♡</button>
-              </div>
+            <div class="card-btns">
+              <button class="btn-add" data-add-prod="${p.id}" type="button" ${stock <= 0 ? 'disabled' : ''}>${lang === 'bn' ? 'কার্ট' : 'Add to Cart'}</button>
+              <button class="btn-wish" data-wish-prod="${p.id}" type="button" title="Save to Wishlist">♡</button>
             </div>
           </div>
-        `;
-      }).join('');
+        </div>
+      `;
+    }
 
-      grid.querySelectorAll('[data-swap-target]').forEach((th) => {
-        th.addEventListener('click', () => {
+    function bindProductCardEvents(container) {
+      if (!container) return;
+      container.querySelectorAll('[data-open-detail]').forEach((el) => {
+        el.addEventListener('click', () => openProductDetailsModal(el.getAttribute('data-open-detail')));
+      });
+
+      container.querySelectorAll('[data-swap-target]').forEach((th) => {
+        th.addEventListener('click', (e) => {
+          e.stopPropagation();
           const mainEl = document.getElementById(th.getAttribute('data-swap-target'));
           if (mainEl) mainEl.src = th.src;
         });
       });
 
-      grid.querySelectorAll('[data-add-prod]').forEach((btn) => {
+      container.querySelectorAll('[data-add-prod]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const prod = allProducts.find((x) => x.id === btn.getAttribute('data-add-prod'));
-          if (!prod) return;
-          const price = effectivePrice(prod);
-          const cart = getCart();
-          const ex = cart.find((i) => i.id === prod.id);
-          if (ex) {
-            if (ex.qty + 1 > Number(prod.stock_qty || 99)) {
-              showMsg('Reached available stock limit.', true);
-              return;
-            }
-            ex.qty += 1;
-          } else {
-            cart.push({ id: prod.id, name_en: prod.name_en, name_bn: prod.name_bn, price, qty: 1 });
-          }
-          saveCart(cart);
-          showMsg('Added to cart!');
+          addProductToCart(prod);
         });
       });
 
-      grid.querySelectorAll('[data-wish-prod]').forEach((btn) => {
+      container.querySelectorAll('[data-wish-prod]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const { data: { session } } = await supabase.auth.getSession();
           if (!session) {
@@ -1349,6 +2104,50 @@ background: var(--white);
       });
     }
 
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('sortSelect').value;
+      document.getElementById('trendingHeading').textContent = lang === 'bn' ? 'ট্রেন্ডিং পণ্যসমূহ' : 'Trending Products';
+
+      let filtered = allProducts.filter((p) => {
+        const matchCat = !selectedCatalogId || p.catalog_id === selectedCatalogId;
+        const matchQuery = !q ||
+          (p.name_en || '').toLowerCase().includes(q) ||
+          (p.name_bn || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      const effectivePrice = (p) => {
+        const firstVar = Array.isArray(p.variations) && p.variations.length ? p.variations[0] : null;
+        return getEffectivePriceAndStock(p, firstVar).price;
+      };
+
+      if (sortBy === 'price_asc') filtered.sort((a, b) => effectivePrice(a) - effectivePrice(b));
+      else if (sortBy === 'price_desc') filtered.sort((a, b) => effectivePrice(b) - effectivePrice(a));
+
+      const grid = document.getElementById('productGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="product-card"><div class="product-body">No trending products found.</div></div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((p) => buildProductCardHtml(p)).join('');
+      bindProductCardEvents(grid);
+    }
+
+    function renderCartBestSellers() {
+      const box = document.getElementById('cartBestSellersGrid');
+      if (!box) return;
+      const available = allProducts.filter((p) => Number(p.stock_qty) > 0);
+      const bestList = available.slice(0, 6);
+      if (!bestList.length) {
+        box.innerHTML = '<p style="font-size:0.84rem;">No best-selling items available right now.</p>';
+        return;
+      }
+      box.innerHTML = bestList.map((p) => buildProductCardHtml(p)).join('');
+      bindProductCardEvents(box);
+    }
+
     function renderCart() {
       const cart = getCart();
       const box = document.getElementById('cartItemsBox');
@@ -1360,7 +2159,7 @@ background: var(--white);
         document.getElementById('cartDeliveryVal').textContent = '0';
         document.getElementById('cartTotalVal').textContent = '0';
         return;
-      }
+        }
 
       let subtotal = 0;
       box.innerHTML = cart.map((item, idx) => {
@@ -1412,9 +2211,11 @@ background: var(--white);
 
       const box = document.getElementById('approvedReviewsBox');
       if (!revs || !revs.length) {
-        box.innerHTML = `<div class="info-card"><p style="font-size:0.86rem;">Verified customer reviews will appear here after admin approval.</p></div>`;
+        box.style.display = 'none';
+        box.innerHTML = '';
         return;
       }
+      box.style.display = 'grid';
       box.innerHTML = revs.map((r) => `
         <div class="info-card">
           <div style="display:flex;justify-content:space-between;"><strong>${r.reviewer_name}</strong><span class="badge">${'★'.repeat(r.rating)}</span></div>
@@ -1427,13 +2228,14 @@ background: var(--white);
       const [{ data: cats }, { data: prods }, { data: settings }] = await Promise.all([
         supabase.from('catalogs').select('*').eq('is_active', true).order('display_order'),
         supabase.from('products').select('*').eq('is_published', true).order('created_at', { ascending: false }),
-        supabase.from('website_settings').select('*').eq('id', 1).single()
+        supabase.from('website_settings').select('*').eq('id', 1).maybeSingle()
       ]);
       allCatalogs = cats || [];
-      allProducts = prods || [];
+      allProducts = (prods || []).map(enrichProduct);
       applySettingsToUI(settings);
       renderCategoryStrip();
       renderProducts();
+      renderCartBestSellers();
       loadApprovedReviews();
     }
 
@@ -1474,6 +2276,14 @@ background: var(--white);
       return prof;
     }
 
+    function isWithin24Hours(orderObj) {
+      if (!orderObj || orderObj.order_status !== 'Delivered') return false;
+      const refTime = new Date(orderObj.updated_at || orderObj.created_at).getTime();
+      if (!refTime) return false;
+      const diffHours = (Date.now() - refTime) / (1000 * 60 * 60);
+      return diffHours <= 24;
+    }
+
     async function loadCustomerAccount() {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
@@ -1486,16 +2296,20 @@ background: var(--white);
 
       const prof = await ensureProfileAndReferral(session);
 
-      const [{ data: orders }, { data: wish }, { data: addrs }, { data: claims }] = await Promise.all([
+      const [{ data: orders }, { data: wish }, { data: addrs }, { data: claims }, { data: retReqs }] = await Promise.all([
         supabase.from('orders').select('*').eq('customer_id', session.user.id).order('created_at', { ascending: false }),
         supabase.from('wishlists').select('*, products(name_en, discount_price, base_price)').eq('user_id', session.user.id),
         supabase.from('addresses').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false }),
-        supabase.from('reward_claims').select('*').eq('claimant_id', session.user.id).order('created_at', { ascending: false })
+        supabase.from('reward_claims').select('*').eq('claimant_id', session.user.id).order('created_at', { ascending: false }),
+        supabase.from('return_requests').select('*').eq('customer_id', session.user.id).order('created_at', { ascending: false })
       ]);
 
       if (prof) {
         document.getElementById('profName').textContent = prof.full_name || 'Member';
         document.getElementById('profMeta').textContent = `${session.user.email} • ${prof.role}`;
+        document.getElementById('infoFullNameVal').textContent = prof.full_name || '—';
+        document.getElementById('infoPhoneVal').textContent = prof.phone || '—';
+        document.getElementById('infoEmailVal').textContent = session.user.email || '—';
         document.getElementById('editFullName').value = prof.full_name || '';
         document.getElementById('editPhone').value = prof.phone || '';
         document.getElementById('myRefCode').textContent = prof.referral_code || '—';
@@ -1509,14 +2323,56 @@ background: var(--white);
       }
 
       document.getElementById('customerOrdersBox').innerHTML = (!orders || !orders.length)
-        ? '<p>No orders placed yet.</p>'
-        : orders.map((o) => `
+        ? '<p>No orders or delivery slips found.</p>'
+        : orders.map((o) => {
+          const canReturn24h = isWithin24Hours(o);
+          return `
+            <div class="list-item">
+              <div>
+                <strong>Delivery Slip #${o.order_number}</strong> <span class="badge">${o.order_status}</span>
+                ${o.courier_name ? `<span class="badge">${o.courier_name} ${o.courier_tracking_id ? `(${o.courier_tracking_id})` : ''}</span>` : ''}
+                <div style="font-size:0.84rem;margin-top:0.2rem;">Total: ৳${Number(o.total_amount).toFixed(0)} (${o.payment_method})</div>
+                <div style="font-size:0.8rem;opacity:0.85;">${o.delivery_address}</div>
+                ${o.order_status === 'Delivered' && !canReturn24h ? `<div style="font-size:0.74rem;opacity:0.7;margin-top:0.2rem;">24-hour return window expired</div>` : ''}
+              </div>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                ${canReturn24h ? `<button class="btn btn-warn" data-open-return="${o.id}" data-ret-num="${o.order_number}" type="button">Return (24h)</button>` : ''}
+                <button class="btn btn-danger" data-del-slip="${o.id}" type="button">Delete Slip</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      document.querySelectorAll('[data-open-return]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('retOrderId').value = btn.getAttribute('data-open-return');
+          document.getElementById('retOrderNumber').value = btn.getAttribute('data-ret-num');
+          document.getElementById('retOrderNumberDisplay').value = btn.getAttribute('data-ret-num');
+          document.getElementById('retDetails').value = '';
+          document.getElementById('retDocUrl').value = '';
+          document.getElementById('returnModal').style.display = 'flex';
+        });
+      });
+
+      document.querySelectorAll('[data-del-slip]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const oid = btn.getAttribute('data-del-slip');
+          const { error } = await supabase.from('orders').delete().eq('id', oid);
+          if (error) showMsg(error.message, true);
+          else {
+            showMsg('Delivery slip deleted.');
+            loadCustomerAccount();
+          }
+        });
+      });
+
+      document.getElementById('myReturnRequestsBox').innerHTML = (!retReqs || !retReqs.length)
+        ? ''
+        : `<h4 style="color:var(--forest-green);margin-bottom:0.35rem;">Submitted Return Requests</h4>` + retReqs.map((rr) => `
           <div class="list-item">
             <div>
-              <strong>Order #${o.order_number}</strong> <span class="badge">${o.order_status}</span>
-              ${o.courier_name ? `<span class="badge">${o.courier_name} ${o.courier_tracking_id ? `(${o.courier_tracking_id})` : ''}</span>` : ''}
-              <div style="font-size:0.84rem;margin-top:0.2rem;">Total: ৳${Number(o.total_amount).toFixed(0)} (${o.payment_method})</div>
-              <div style="font-size:0.8rem;opacity:0.85;">${o.delivery_address}</div>
+              <strong>Slip #${rr.order_number}</strong> — ${rr.reason} <span class="badge">${rr.status}</span>
+              <div style="font-size:0.8rem;opacity:0.85;">${rr.details}</div>
             </div>
           </div>
         `).join('');
@@ -1550,7 +2406,7 @@ background: var(--white);
       }));
 
       document.getElementById('myRewardClaimsBox').innerHTML = (!claims || !claims.length)
-        ? '<p style="font-size:0.84rem;opacity:0.8;">No gift claims submitted yet.</p>'
+        ? '<p style="font-size:0.82rem;opacity:0.8;">No gift claims submitted yet.</p>'
         : claims.map((c) => `
           <div class="list-item"><div><strong>Claim (${c.claim_role})</strong> <span class="badge">${c.status}</span></div></div>
         `).join('');
@@ -1594,7 +2450,7 @@ background: var(--white);
       document.getElementById('cfgUsername').value = cfg.username || '';
       document.getElementById('cfgPassword').value = cfg.password || '';
       document.getElementById('cfgIsActive').checked = Boolean(cfg.is_active);
-    }
+        }
 
     function renderCourierSummary() {
       const box = document.getElementById('courierStatusSummary');
@@ -1629,13 +2485,29 @@ background: var(--white);
       await loadCourierConfigs();
     }
 
+    function openEditProductModal(prodId) {
+      const p = allProducts.find((x) => x.id === prodId);
+      if (!p) return;
+      document.getElementById('editProdId').value = p.id;
+      document.getElementById('editProdNameEn').value = p.name_en || '';
+      document.getElementById('editProdNameBn').value = p.name_bn || '';
+      document.getElementById('editProdPrice').value = p.base_price ?? 0;
+      document.getElementById('editProdDiscount').value = p.discount_price ?? '';
+      document.getElementById('editProdStock').value = p.stock_qty ?? 0;
+      document.getElementById('editProdAlertThreshold').value = p.alertThreshold ?? 5;
+      document.getElementById('editProdDesc').value = p.description || '';
+      document.getElementById('editProdVariationsText').value = formatVariationsToText(p.variations || []);
+      document.getElementById('editProdPublished').checked = Boolean(p.is_published);
+      document.getElementById('editProductModal').style.display = 'flex';
+    }
+
     async function refreshAdminLists() {
       const [{ data: cats }, { data: prods }] = await Promise.all([
         supabase.from('catalogs').select('*').order('display_order'),
         supabase.from('products').select('*').order('created_at', { ascending: false })
       ]);
       allCatalogs = cats || [];
-      allProducts = prods || [];
+      allProducts = (prods || []).map(enrichProduct);
 
       document.getElementById('stTotalCatalogs').textContent = allCatalogs.length;
       document.getElementById('stTotalProducts').textContent = allProducts.length;
@@ -1644,10 +2516,38 @@ background: var(--white);
 
       document.getElementById('adminCatalogList').innerHTML = allCatalogs.map((c) => `
         <div class="list-item">
-          <div><strong>${c.name_en}</strong> / ${c.name_bn} <span class="badge">${c.is_active ? 'Active' : 'Inactive'}</span></div>
-          <button class="btn btn-forest" data-adm-toggle-cat="${c.id}" data-act="${!c.is_active}" type="button">${c.is_active ? 'Disable' : 'Enable'}</button>
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            ${c.image_url ? `<img src="${c.image_url}" alt="${c.name_en}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">` : `<span class="badge">No Logo</span>`}
+            <div><strong>${c.name_en}</strong> / ${c.name_bn} <span class="badge">${c.is_active ? 'Active' : 'Inactive'}</span></div>
+          </div>
+          <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+            <input type="file" accept="image/*" data-cat-logo-file="${c.id}" style="width:auto;max-width:175px;font-size:0.75rem;">
+            <button class="btn btn-gold" data-cat-logo-save="${c.id}" type="button">Change Logo</button>
+            <button class="btn btn-forest" data-adm-toggle-cat="${c.id}" data-act="${!c.is_active}" type="button">${c.is_active ? 'Disable' : 'Enable'}</button>
+          </div>
         </div>
       `).join('');
+
+      document.querySelectorAll('[data-cat-logo-save]').forEach((b) => b.addEventListener('click', async () => {
+        const cid = b.getAttribute('data-cat-logo-save');
+        const fileInput = document.querySelector(`[data-cat-logo-file="${cid}"]`);
+        const file = fileInput?.files?.[0];
+        if (!file) {
+          showMsg('আগে নতুন লোগো ফাইল নির্বাচন করুন।', true);
+          return;
+        }
+        try {
+          const url = await uploadImg('catalog-images', file);
+          const { error } = await supabase.from('catalogs').update({ image_url: url }).eq('id', cid);
+          if (error) throw error;
+          await logAdminAction(`Updated logo for catalog ${cid}`);
+          showMsg('Catalog logo updated!');
+          refreshAdminLists();
+          loadStore();
+        } catch (err) {
+          showMsg(err.message, true);
+        }
+      }));
 
       document.querySelectorAll('[data-adm-toggle-cat]').forEach((b) => b.addEventListener('click', async () => {
         await supabase.from('catalogs').update({ is_active: b.getAttribute('data-act') === 'true' }).eq('id', b.getAttribute('data-adm-toggle-cat'));
@@ -1659,17 +2559,28 @@ background: var(--white);
 
       document.getElementById('adminProductList').innerHTML = allProducts.map((p) => {
         const photoCount = Array.isArray(p.images) ? p.images.length : 0;
+        const lowStock = isLowStock(p);
+        const varBadge = Array.isArray(p.variations) && p.variations.length ? `<span class="badge">${p.variations.length} Variations</span>` : '';
         return `
           <div class="list-item">
             <div>
               <strong>${p.name_en}</strong> — ৳${p.discount_price || p.base_price}
               <span class="badge">Stock: ${p.stock_qty}</span>
+              ${varBadge}
               <span class="badge">${photoCount} Photos${p.video_url ? ' + 1 Video' : ''}</span>
+              ${lowStock ? `<span class="badge badge-alert">⚠️ Stock Alert (≤ ${p.alertThreshold})</span>` : ''}
             </div>
-            <button class="btn btn-forest" data-adm-toggle-prod="${p.id}" data-pub="${!p.is_published}" type="button">${p.is_published ? 'Unpublish' : 'Publish'}</button>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button class="btn btn-gold" data-adm-edit-prod="${p.id}" type="button">Edit</button>
+              <button class="btn btn-forest" data-adm-toggle-prod="${p.id}" data-pub="${!p.is_published}" type="button">${p.is_published ? 'Unpublish' : 'Publish'}</button>
+            </div>
           </div>
         `;
       }).join('');
+
+      document.querySelectorAll('[data-adm-edit-prod]').forEach((b) => b.addEventListener('click', () => {
+        openEditProductModal(b.getAttribute('data-adm-edit-prod'));
+      }));
 
       document.querySelectorAll('[data-adm-toggle-prod]').forEach((b) => b.addEventListener('click', async () => {
         await supabase.from('products').update({ is_published: b.getAttribute('data-pub') === 'true' }).eq('id', b.getAttribute('data-adm-toggle-prod'));
@@ -1831,6 +2742,14 @@ background: var(--white);
               .eq('id', oid);
 
             if (updErr) throw updErr;
+
+            await pushNotification({
+              title: `📦 Order #${orderObj?.order_number || ''} — ${newStatus}`,
+              message: `আপনার অর্ডারের বর্তমান অবস্থা: ${newStatus}${bookedInfo ? ` (${bookedInfo})` : ''}।`,
+              type: 'Order Status',
+              targetUserId: orderObj?.customer_id || null
+            });
+
             await logAdminAction(`Updated order ${orderObj?.order_number || oid} to ${newStatus}`);
             showMsg(`Order status updated to ${newStatus}${bookedInfo}.`);
             loadAdminOrders();
@@ -1838,7 +2757,7 @@ background: var(--white);
             showMsg('Courier/Order error: ' + err.message, true);
           }
         });
-      });
+        });
 
       box.querySelectorAll('[data-del-order]').forEach((btn) => {
         btn.addEventListener('click', async () => {
@@ -1871,11 +2790,13 @@ background: var(--white);
     }
 
     async function loadAdminExtras() {
-      const [{ data: gifts }, { data: claims }, { data: revs }, { data: logs }] = await Promise.all([
+      const [{ data: gifts }, { data: claims }, { data: revs }, { data: logs }, { data: retReqs }, { data: chats }] = await Promise.all([
         supabase.from('gifts').select('*').order('created_at', { ascending: false }),
         supabase.from('reward_claims').select('*').order('created_at', { ascending: false }),
         supabase.from('product_reviews').select('*').order('created_at', { ascending: false }),
-        supabase.from('admin_activity_logs').select('*').order('created_at', { ascending: false }).limit(15)
+        supabase.from('admin_activity_logs').select('*').order('created_at', { ascending: false }).limit(15),
+        supabase.from('return_requests').select('*').order('created_at', { ascending: false }),
+        supabase.from('product_inquiries').select('*').order('created_at', { ascending: false })
       ]);
 
       document.getElementById('adminGiftsList').innerHTML = (!gifts || !gifts.length)
@@ -1894,6 +2815,51 @@ background: var(--white);
       document.querySelectorAll('[data-approve-claim]').forEach((b) => b.addEventListener('click', async () => {
         await supabase.from('reward_claims').update({ status: 'Approved' }).eq('id', b.getAttribute('data-approve-claim'));
         showMsg('Claim approved.');
+        loadAdminExtras();
+      }));
+
+      document.getElementById('adminReturnsList').innerHTML = (!retReqs || !retReqs.length)
+        ? '<p>No return requests yet.</p>'
+        : retReqs.map((rr) => `
+          <div class="list-item">
+            <div>
+              <strong>Order #${rr.order_number}</strong> — ${rr.reason} <span class="badge">${rr.status}</span>
+              <div style="font-size:0.82rem;margin-top:0.2rem;">${rr.details}</div>
+              ${rr.evidence_url ? `<div style="font-size:0.78rem;color:var(--forest-green);">Proof/Doc: ${rr.evidence_url}</div>` : ''}
+            </div>
+            <div style="display:flex;gap:0.35rem;">
+              <button class="btn btn-forest" data-ret-status="${rr.id}" data-st="Approved" type="button">Approve</button>
+              <button class="btn btn-danger" data-ret-status="${rr.id}" data-st="Rejected" type="button">Reject</button>
+            </div>
+          </div>
+        `).join('');
+
+      document.querySelectorAll('[data-ret-status]').forEach((b) => b.addEventListener('click', async () => {
+        await supabase.from('return_requests').update({ status: b.getAttribute('data-st') }).eq('id', b.getAttribute('data-ret-status'));
+        showMsg('Return request updated.');
+        loadAdminExtras();
+      }));
+
+      document.getElementById('adminChatsList').innerHTML = (!chats || !chats.length)
+        ? '<p>No product questions yet.</p>'
+        : chats.map((ch) => `
+          <div class="list-item">
+            <div style="flex:1 1 260px;">
+              <strong>${ch.sender_name}:</strong> ${ch.message}
+              ${ch.admin_reply ? `<div class="chat-reply-tag">Reply: ${ch.admin_reply}</div>` : ''}
+            </div>
+            <div style="display:flex;gap:0.35rem;flex:1 1 220px;">
+              <input type="text" id="replyInput-${ch.id}" value="${ch.admin_reply || ''}" placeholder="Write reply...">
+              <button class="btn btn-forest" data-save-reply="${ch.id}" type="button">Reply</button>
+            </div>
+          </div>
+        `).join('');
+
+      document.querySelectorAll('[data-save-reply]').forEach((b) => b.addEventListener('click', async () => {
+        const cid = b.getAttribute('data-save-reply');
+        const replyVal = document.getElementById(`replyInput-${cid}`).value.trim();
+        await supabase.from('product_inquiries').update({ admin_reply: replyVal }).eq('id', cid);
+        showMsg('Reply saved!');
         loadAdminExtras();
       }));
 
@@ -1924,17 +2890,187 @@ background: var(--white);
       document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
       renderCategoryStrip();
       renderProducts();
+      renderCartBestSellers();
       showMsg(lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে।' : 'Language switched to English.');
     };
 
-    // Navigation & Events
-    document.getElementById('goStoreBrand').addEventListener('click', () => switchView('store'));
-    document.getElementById('navCartBtn').addEventListener('click', () => switchView('cart'));
-    document.getElementById('openAccountFromBanner').addEventListener('click', () => switchView('account'));
-    document.getElementById('mobStoreBtn').addEventListener('click', () => switchView('store'));
+    // Notification Bell Modal Events
+    document.getElementById('navNotifBellBtn').addEventListener('click', async () => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); } catch (_) {}
+      }
+      await loadNotifications();
+      document.getElementById('notifModal').style.display = 'flex';
+    });
+    document.getElementById('closeNotifModalBtn').addEventListener('click', () => {
+      document.getElementById('notifModal').style.display = 'none';
+    });
+    document.getElementById('markAllReadBtn').addEventListener('click', () => {
+      const allIds = allNotifications.map((n) => n._nid);
+      saveReadIds(allIds);
+      loadNotifications();
+    });
+
+    // Bottom Navigation & Share Modal Events
+    document.getElementById('mobHomeBtn').addEventListener('click', () => {
+      switchView('store');
+      window.location.reload();
+    });
     document.getElementById('mobAccountBtn').addEventListener('click', () => switchView('account'));
-    document.getElementById('mobAdminBtn').addEventListener('click', () => switchView('admin'));
+    document.getElementById('mobShareBtn').addEventListener('click', () => openShareModal());
     document.getElementById('mobCartBtn').addEventListener('click', () => switchView('cart'));
+
+    document.getElementById('closeShareModalBtn').addEventListener('click', () => {
+      document.getElementById('shareModal').style.display = 'none';
+    });
+    document.getElementById('copyShareLinkBtn').addEventListener('click', () => {
+      const linkVal = document.getElementById('shareUrlInput').value;
+      navigator.clipboard?.writeText(linkVal);
+      showMsg('Link copied! Share it with your friends.');
+    });
+    document.getElementById('nativeShareBtn').addEventListener('click', async () => {
+      const linkVal = document.getElementById('shareUrlInput').value;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'BHIVE MART — Smart Shopping. Better Living.',
+            text: 'Shop smart gadgets, home appliances & fresh foods from BHIVE MART!',
+            url: linkVal
+          });
+        } catch (_) {}
+      } else {
+        navigator.clipboard?.writeText(linkVal);
+        showMsg('Link copied to clipboard!');
+      }
+    });
+
+    // Product Detail Modal Events
+    document.getElementById('closePdmBtn').addEventListener('click', () => {
+      document.getElementById('productDetailModal').style.display = 'none';
+      activeModalProduct = null;
+      selectedModalVariation = null;
+    });
+    document.getElementById('pdmAddCartBtn').addEventListener('click', () => {
+      if (activeModalProduct) addProductToCart(activeModalProduct, selectedModalVariation);
+    });
+    document.getElementById('pdmBuyNowBtn').addEventListener('click', () => {
+      if (activeModalProduct) {
+        addProductToCart(activeModalProduct, selectedModalVariation);
+        document.getElementById('productDetailModal').style.display = 'none';
+        switchView('cart');
+      }
+    });
+    document.getElementById('pdmChatForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeModalProduct) return;
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        showMsg('প্রশ্ন বা চ্যাট করতে আগে অ্যাকাউন্টে লগইন করুন।', true);
+        return;
+      }
+      const { data: prof } = await supabase.from('profiles').select('full_name').eq('id', session.user.id).maybeSingle();
+      const msgText = document.getElementById('pdmChatInput').value.trim();
+      const { error } = await supabase.from('product_inquiries').insert({
+        product_id: activeModalProduct.id,
+        user_id: session.user.id,
+        sender_name: prof?.full_name || session.user.email,
+        message: msgText
+      });
+      if (error) showMsg(error.message, true);
+      else {
+        document.getElementById('pdmChatInput').value = '';
+        showMsg('আপনার প্রশ্ন/চ্যাট পাঠানো হয়েছে!');
+        openProductDetailsModal(activeModalProduct.id);
+      }
+    });
+
+    // Edit Product Modal Submit
+    document.getElementById('closeEditProdModalBtn').addEventListener('click', () => {
+      document.getElementById('editProductModal').style.display = 'none';
+    });
+    document.getElementById('editProductForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pid = document.getElementById('editProdId').value;
+      const nameEn = document.getElementById('editProdNameEn').value.trim();
+      const nameBn = document.getElementById('editProdNameBn').value.trim();
+      const basePrice = Number(document.getElementById('editProdPrice').value);
+      const discVal = document.getElementById('editProdDiscount').value;
+      const discountPrice = discVal !== '' ? Number(discVal) : null;
+      const stockQty = Number(document.getElementById('editProdStock').value);
+      const alertThreshold = Number(document.getElementById('editProdAlertThreshold').value || 5);
+      const description = document.getElementById('editProdDesc').value.trim();
+      const variations = parseVariationsText(document.getElementById('editProdVariationsText').value);
+      const isPublished = document.getElementById('editProdPublished').checked;
+
+      try {
+        saveExtraProdMeta(pid, { description, variations, alertThreshold });
+        const { error } = await supabase.from('products').update({
+          name_en: nameEn,
+          name_bn: nameBn,
+          base_price: basePrice,
+          discount_price: discountPrice,
+          stock_qty: stockQty,
+          is_published: isPublished
+        }).eq('id', pid);
+        if (error) throw error;
+
+        if (stockQty <= alertThreshold) {
+          await pushNotification({
+            title: `⚠️ Stock Alert: ${nameBn || nameEn}`,
+            message: `পণ্যটির স্টক (${stockQty}) নির্ধারিত অ্যালার্ট সীমা (${alertThreshold}) বা তার নিচে নেমে এসেছে।`,
+            type: 'Stock Alert'
+          });
+        }
+
+        document.getElementById('editProductModal').style.display = 'none';
+        await logAdminAction(`Edited product ${nameEn}`);
+        showMsg('Product updated!');
+        refreshAdminLists();
+        loadStore();
+      } catch (err) {
+        showMsg(err.message, true);
+      }
+    });
+
+    document.getElementById('closeReturnModalBtn').addEventListener('click', () => {
+      document.getElementById('returnModal').style.display = 'none';
+    });
+    document.getElementById('returnRequestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+      const { error } = await supabase.from('return_requests').insert({
+        order_id: document.getElementById('retOrderId').value,
+        order_number: document.getElementById('retOrderNumber').value,
+        customer_id: session.user.id,
+        reason: document.getElementById('retReason').value,
+        evidence_url: document.getElementById('retDocUrl').value.trim(),
+        details: document.getElementById('retDetails').value.trim(),
+        status: 'Pending'
+      });
+      if (error) showMsg(error.message, true);
+      else {
+        document.getElementById('returnModal').style.display = 'none';
+        showMsg('24-hour return request submitted!');
+        loadCustomerAccount();
+      }
+    });
+
+    document.getElementById('toggleEditProfileBtn').addEventListener('click', () => {
+      const f = document.getElementById('profileUpdateForm');
+      f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('cancelEditProfileBtn').addEventListener('click', () => {
+      document.getElementById('profileUpdateForm').style.display = 'none';
+    });
+
+    document.getElementById('openAddAddressFormBtn').addEventListener('click', () => {
+      const form = document.getElementById('addAddressForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('cancelAddAddressFormBtn').addEventListener('click', () => {
+      document.getElementById('addAddressForm').style.display = 'none';
+    });
 
     document.getElementById('langToggle').addEventListener('click', handleLanguageSwitch);
     document.getElementById('guestLangToggle').addEventListener('click', handleLanguageSwitch);
@@ -1999,9 +3135,10 @@ background: var(--white);
         showMsg('Please login to submit a review.', true);
         return;
       }
+      const targetProdId = allProducts[0]?.id || null;
       const { data: prof } = await supabase.from('profiles').select('full_name').eq('id', session.user.id).single();
       const { error } = await supabase.from('product_reviews').insert({
-        product_id: document.getElementById('reviewProductId').value,
+        product_id: targetProdId,
         user_id: session.user.id,
         reviewer_name: prof?.full_name || session.user.email,
         rating: Number(document.getElementById('reviewRating').value),
@@ -2060,6 +3197,12 @@ background: var(--white);
       } else {
         saveCart([]);
         document.getElementById('codAddress').value = '';
+        await pushNotification({
+          title: `🛒 নতুন অর্ডার #${orderNumber} গ্রহণ করা হয়েছে`,
+          message: `আপনার অর্ডারটি (৳${totalAmount.toFixed(0)}) পেন্ডিং অবস্থায় আছে। কনফার্ম থেকে ডেলিভারি পর্যন্ত প্রতিটি ধাপে নোটিফিকেশন পাবেন।`,
+          type: 'New Order',
+          targetUserId: session.user.id
+        });
         showMsg(`Order #${orderNumber} placed successfully (Cash on Delivery)!`);
         switchView('account');
       }
@@ -2098,6 +3241,7 @@ background: var(--white);
       if (error) showMsg(error.message, true);
       else showMsg('Account created! You can sign in now.');
     });
+
     document.getElementById('profileUpdateForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const { data: { session } } = await supabase.auth.getSession();
@@ -2107,8 +3251,13 @@ background: var(--white);
         phone: document.getElementById('editPhone').value.trim()
       }).eq('id', session.user.id);
       if (error) showMsg(error.message, true);
-      else showMsg('Profile saved!');
+      else {
+        document.getElementById('profileUpdateForm').style.display = 'none';
+        showMsg('Customer info updated!');
+        loadCustomerAccount();
+      }
     });
+
     document.getElementById('addAddressForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const { data: { session } } = await supabase.auth.getSession();
@@ -2126,10 +3275,12 @@ background: var(--white);
       else {
         document.getElementById('addrLabel').value = '';
         document.getElementById('addrStreet').value = '';
+        document.getElementById('addAddressForm').style.display = 'none';
         showMsg('Address saved!');
         loadCustomerAccount();
       }
     });
+
     document.getElementById('claimGiftBtn').addEventListener('click', async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
@@ -2137,7 +3288,7 @@ background: var(--white);
         claimant_id: session.user.id,
         claim_role: 'referrer',
         status: 'Pending',
-        notes: 'Requested via Referral Hub'
+        notes: 'Requested via Customer Referral Settings'
       });
       if (error) showMsg(error.message, true);
       else { showMsg('Gift claim submitted for review!'); loadCustomerAccount(); }
@@ -2151,7 +3302,6 @@ background: var(--white);
       loadCustomerAccount();
     });
 
-    // Admin Tabs & Forms
     const adminSections = ['admSecOverview', 'admSecCats', 'admSecProds', 'admSecOrders', 'admSecCourierApi', 'admSecGifts', 'admSecSettings'];
     const showAdminSec = (activeId) => {
       adminSections.forEach((id) => {
@@ -2171,7 +3321,7 @@ background: var(--white);
     document.getElementById('admLogoutBtn').addEventListener('click', async () => {
       await supabase.auth.signOut();
       checkAdminAuth();
-    });
+      });
     document.getElementById('admTabOverview').addEventListener('click', () => { showAdminSec('admSecOverview'); loadAdminOrders(); });
     document.getElementById('admTabCats').addEventListener('click', () => showAdminSec('admSecCats'));
     document.getElementById('admTabProds').addEventListener('click', () => showAdminSec('admSecProds'));
@@ -2201,7 +3351,6 @@ background: var(--white);
       } catch (err) { showMsg(err.message, true); }
     });
 
-    // Product upload: 5 individual photo slots + 1 optional video
     document.getElementById('productForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const saveBtn = document.getElementById('saveProdBtn');
@@ -2226,21 +3375,50 @@ background: var(--white);
         }
 
         const nameEn = document.getElementById('prodNameEn').value.trim();
+        const nameBn = document.getElementById('prodNameBn').value.trim();
         const disc = document.getElementById('prodDiscount').value;
-        const { error } = await supabase.from('products').insert({
+        const stockQty = Number(document.getElementById('prodStock').value);
+        const alertThreshold = Number(document.getElementById('prodAlertThreshold').value || 5);
+        const description = document.getElementById('prodDesc').value.trim();
+        const variations = parseVariationsText(document.getElementById('prodVariationsText').value);
+        const isPub = document.getElementById('prodPublished').checked;
+
+        const { data: insertedRows, error } = await supabase.from('products').insert({
           catalog_id: document.getElementById('prodCatalogId').value,
           name_en: nameEn,
-          name_bn: document.getElementById('prodNameBn').value.trim(),
+          name_bn: nameBn,
           slug: nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
           sku: document.getElementById('prodSku').value.trim() || null,
           base_price: Number(document.getElementById('prodPrice').value),
           discount_price: disc ? Number(disc) : null,
-          stock_qty: Number(document.getElementById('prodStock').value),
+          stock_qty: stockQty,
           images: uploadedImages,
           video_url: videoUrl,
-          is_published: document.getElementById('prodPublished').checked
-        });
+          is_published: isPub
+        }).select('id');
         if (error) throw error;
+
+        const createdId = insertedRows?.[0]?.id;
+        if (createdId) {
+          saveExtraProdMeta(createdId, { description, variations, alertThreshold });
+        }
+
+        if (isPub) {
+          await pushNotification({
+            title: '✨ নতুন পণ্য যুক্ত হয়েছে!',
+            message: `${nameBn || nameEn} স্টোরে এসেছে। এখনই দেখে অর্ডার করুন!`,
+            type: 'New Product'
+          });
+        }
+
+        if (stockQty <= alertThreshold) {
+          await pushNotification({
+            title: `⚠️ Stock Alert: ${nameBn || nameEn}`,
+            message: `পণ্যটির স্টক (${stockQty}) অ্যালার্ট সীমা (${alertThreshold}) বা তার নিচে আছে।`,
+            type: 'Stock Alert'
+          });
+        }
+
         await logAdminAction(`Added product ${nameEn} (${uploadedImages.length} photos${videoUrl ? ', 1 video' : ''})`);
         showMsg('Product added successfully!');
         e.target.reset();
@@ -2252,6 +3430,20 @@ background: var(--white);
         saveBtn.disabled = false;
         saveBtn.textContent = 'Save Product';
       }
+    });
+
+    document.getElementById('adminBroadcastNotifForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleVal = document.getElementById('admNotifTitle').value.trim();
+      const bodyVal = document.getElementById('admNotifBody').value.trim();
+      await pushNotification({
+        title: titleVal,
+        message: bodyVal,
+        type: 'Site Update'
+      });
+      await logAdminAction(`Sent website notification: ${titleVal}`);
+      e.target.reset();
+      showMsg('Website notification sent!');
     });
 
     document.getElementById('giftForm').addEventListener('submit', async (e) => {
@@ -2271,10 +3463,10 @@ background: var(--white);
       }
     });
 
-    // Add single banner immediately (up to 10 banners)
+    // Fixed + Add Banner Handler
     document.getElementById('addSingleBannerBtn').addEventListener('click', async () => {
       const fileInput = document.getElementById('setBannerFileSingle');
-      const file = fileInput.files[0];
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
       if (!file) {
         showMsg('আগে একটি ব্যানার ছবি নির্বাচন করুন।', true);
         return;
@@ -2292,8 +3484,19 @@ background: var(--white);
         const nextList = [...currentBanners, bUrl];
         const { error } = await supabase
           .from('website_settings')
-          .update({ hero_banners: nextList, updated_at: new Date().toISOString() })
-          .eq('id', 1);
+          .upsert({
+            id: 1,
+            brand_name: document.getElementById('setBrandName').value.trim() || DEFAULT_BRAND.brand_name,
+            tagline: document.getElementById('setTagline').value.trim() || DEFAULT_BRAND.tagline,
+            hero_title: document.getElementById('setHeroTitle').value.trim() || DEFAULT_BRAND.hero_title,
+            hero_subtitle: document.getElementById('setHeroSub').value.trim() || DEFAULT_BRAND.hero_subtitle,
+            business_location: document.getElementById('setLocation').value.trim() || DEFAULT_BRAND.business_location,
+            whatsapp_number: document.getElementById('setWhatsapp').value.trim() || DEFAULT_BRAND.whatsapp_number,
+            facebook_url: document.getElementById('setFbUrl').value.trim() || DEFAULT_BRAND.facebook_url,
+            logo_url: currentLogoUrl || null,
+            hero_banners: nextList,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'id' });
         if (error) throw error;
         currentBanners = nextList;
         fileInput.value = '';
@@ -2301,14 +3504,13 @@ background: var(--white);
         renderBannerSlider();
         showMsg(`Banner #${currentBanners.length} added to homepage slider!`);
       } catch (err) {
-        showMsg(err.message, true);
+        showMsg('Banner add failed: ' + err.message, true);
       } finally {
         btn.disabled = false;
         btn.textContent = '+ Add Banner';
       }
     });
 
-    // Website Settings & Logo Save
     document.getElementById('websiteSettingsForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const saveBtn = document.getElementById('saveSettingsBtn');
@@ -2322,23 +3524,24 @@ background: var(--white);
           if (uploadedLogo) finalLogoUrl = uploadedLogo;
         }
 
-        const { error } = await supabase.from('website_settings').update({
+        const { error } = await supabase.from('website_settings').upsert({
+          id: 1,
           brand_name: document.getElementById('setBrandName').value.trim(),
           tagline: document.getElementById('setTagline').value.trim(),
-          announcement_text: document.getElementById('setAnnouncement').value.trim(),
-          free_delivery_note: document.getElementById('setDeliveryNote').value.trim(),
           hero_title: document.getElementById('setHeroTitle').value.trim(),
           hero_subtitle: document.getElementById('setHeroSub').value.trim(),
+          business_location: document.getElementById('setLocation').value.trim(),
           whatsapp_number: document.getElementById('setWhatsapp').value.trim(),
+          facebook_url: document.getElementById('setFbUrl').value.trim(),
           logo_url: finalLogoUrl,
           hero_banners: currentBanners,
           updated_at: new Date().toISOString()
-        }).eq('id', 1);
+        }, { onConflict: 'id' });
 
         if (error) throw error;
         document.getElementById('setLogoFile').value = '';
-        await logAdminAction('Updated website settings & logo');
-        showMsg('Website settings saved!');
+        await logAdminAction('Updated store branding & hotline settings');
+        showMsg('Store branding & settings saved!');
         loadStore();
       } catch (err) {
         showMsg(err.message, true);
@@ -2355,8 +3558,12 @@ background: var(--white);
       document.getElementById('regRefCode').value = urlRef.trim().toUpperCase();
     }
     document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+    setupSecretAdminTriggers();
     populateLocations();
     saveCart(getCart());
+    checkCart48HourReminder();
+    setInterval(checkCart48HourReminder, 60 * 60 * 1000);
+    loadNotifications();
     loadStore();
   </script>
 </body>
