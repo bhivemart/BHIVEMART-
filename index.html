@@ -238,7 +238,7 @@
       border-radius: 99px;
     }
 
-    .container { max-width: 1240px; margin: 1.8rem auto; padding: 0 1rem; }
+    .container { max-width: 1240px; margin: 1.6rem auto; padding: 0 0.85rem; }
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -247,13 +247,21 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-    .section-head h2 { font-size: 1.22rem; color: var(--forest-green); }
+    .section-head h2 { font-size: 1.2rem; color: var(--forest-green); }
 
+    /* Two-column product grid for clean 2-line display */
     .grid-products {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 0.95rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
     }
+    @media (min-width: 768px) {
+      .grid-products {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+    }
+
     .product-card {
       background: var(--white);
       border: 1px solid var(--border);
@@ -265,7 +273,7 @@
       box-shadow: var(--shadow);
     }
     .product-img {
-      height: 165px;
+      height: 145px;
       background: #EAE8DC;
       display: flex;
       align-items: center;
@@ -277,64 +285,184 @@
     .product-img img { width: 100%; height: 100%; object-fit: cover; }
     .media-pill-tag {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 7px;
+      right: 7px;
       background: rgba(23, 75, 53, 0.88);
       color: #fff;
-      font-size: 0.68rem;
-      padding: 0.15rem 0.45rem;
+      font-size: 0.65rem;
+      padding: 0.14rem 0.42rem;
       border-radius: 99px;
       font-weight: 700;
     }
     .thumb-strip {
       display: flex;
       gap: 4px;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       overflow-x: auto;
     }
     .thumb-strip img {
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       object-fit: cover;
       border-radius: 5px;
       border: 1.5px solid var(--border);
       cursor: pointer;
     }
-    .product-body { padding: 0.8rem; }
-    .product-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.2rem; cursor: pointer; color: var(--forest-green); }
-    .product-desc-short {
-      font-size: 0.76rem;
-      color: #44554b;
-      margin-bottom: 0.35rem;
+    .product-body { padding: 0.65rem; }
+    .product-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+      cursor: pointer;
+      color: var(--forest-green);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .product-meta { font-size: 0.74rem; opacity: 0.78; margin-bottom: 0.35rem; }
-    .price-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.55rem; font-weight: 700; color: var(--forest-green); }
-    .old-price { text-decoration: line-through; color: #777; font-weight: 400; font-size: 0.8rem; }
-    .card-btns { display: flex; gap: 0.35rem; }
+    .product-desc-short {
+      font-size: 0.72rem;
+      line-height: 1.35;
+      color: #44554b;
+      margin-bottom: 0.3rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-meta { font-size: 0.7rem; opacity: 0.78; margin-bottom: 0.3rem; }
+    .price-row { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.5rem; font-weight: 700; color: var(--forest-green); font-size: 0.88rem; flex-wrap: wrap; }
+    .old-price { text-decoration: line-through; color: #777; font-weight: 400; font-size: 0.75rem; }
+
+    .card-btns {
+      display: flex;
+      gap: 0.28rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
     .btn-add {
-      flex: 1;
-      padding: 0.5rem;
+      flex: 1 1 auto;
+      padding: 0.42rem 0.4rem;
       background: var(--forest-green);
       color: var(--cream-white);
       border: none;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+    .btn-order-now {
+      flex: 1 1 auto;
+      padding: 0.42rem 0.4rem;
+      background: var(--golden-beige);
+      color: var(--dark-green);
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+    .btn-share-card {
+      padding: 0.42rem 0.45rem;
+      background: #eef6f1;
+      color: var(--forest-green);
+      border: 1px solid rgba(23, 75, 53, 0.25);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .btn-share-card:hover {
+      background: var(--golden-beige);
+      color: var(--dark-green);
     }
     .btn-wish {
-      padding: 0.5rem 0.6rem;
+      padding: 0.4rem 0.45rem;
       background: var(--cream-white);
       color: var(--forest-green);
       border: 1px solid var(--border);
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
+      line-height: 1;
+    }
+
+    /* Landing Page View */
+    .landing-top-bar {
+      background: var(--white);
+      border: 1.5px solid var(--golden-beige);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .quick-cod-box {
+      background: var(--cream-white);
+      border: 1.5px solid var(--forest-green);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 1.1rem;
+    }
+
+    /* Boxed Admin Navigation Grid */
+    .admin-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 640px) {
+      .admin-nav-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .adm-box-tab {
+      background: var(--white);
+      color: var(--dark-green);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-align: left;
+      box-shadow: var(--shadow);
+      transition: all 0.18s ease;
+    }
+    .adm-box-tab.active-adm-box {
+      background: var(--forest-green);
+      color: var(--cream-white);
+      border-color: var(--forest-green);
+    }
+    .adm-box-tab .adm-tab-icon-wrap {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(216, 182, 106, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+    .adm-box-tab .adm-tab-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .modal-backdrop {
@@ -635,9 +763,26 @@
     <div id="globalMsg" class="msg"></div>
   </div>
 
+  <!-- VIEW 1B: AUTO PRODUCT LANDING PAGE WITH QUICK COD ORDER -->
+  <div id="view-landing" class="container" style="display:none;">
+    <div class="landing-top-bar">
+      <div>
+        <span class="badge badge-live">Product Landing Page</span>
+        <strong id="lpHeaderTitle" style="margin-left:0.4rem;color:var(--forest-green);">Featured Product</strong>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="lpCopyLinkBtn">📋 Copy Landing Link</button>
+        <button type="button" class="btn btn-forest" id="lpSocialShareBtn">📤 Share on Social</button>
+        <button type="button" class="btn" style="background:#e5e7eb;" id="lpBackToStoreBtn">← All Products</button>
+      </div>
+    </div>
+
+    <div class="panel-card" id="lpCardContent"></div>
+  </div>
+
   <!-- VIEW 1: STOREFRONT -->
-  <div id="view-store">
-    <section class="hero">
+   <div id="view-store">
+    <section class="hero" id="heroBannerSection">
       <div class="hero-inner">
         <div class="hero-visual">
           <div class="banner-stage" id="bannerStage">
@@ -751,7 +896,8 @@
 
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
         <button type="button" class="btn btn-forest" id="pdmAddCartBtn">Add to Cart</button>
-        <button type="button" class="btn btn-gold" id="pdmBuyNowBtn">Order Now (Go to Cart)</button>
+        <button type="button" class="btn btn-gold" id="pdmBuyNowBtn">Order Now</button>
+        <button type="button" class="btn" style="background:#eef6f1;color:var(--forest-green);border:1px solid var(--forest-green);" id="pdmOpenLandingBtn">🔗 Landing Page</button>
       </div>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:0.85rem 0;">
@@ -1013,15 +1159,43 @@
     </div>
 
     <div id="adminDashboard" style="display:none;">
-      <div style="display:flex;gap:0.45rem;margin-bottom:1rem;flex-wrap:wrap;">
-        <button type="button" class="btn btn-gold" id="admTabOverview">Overview</button>
-        <button type="button" class="btn btn-forest" id="admTabCats">Catalogs</button>
-        <button type="button" class="btn btn-gold" id="admTabProds">Products</button>
-        <button type="button" class="btn btn-forest" id="admTabOrders">Orders & Courier</button>
-        <button type="button" class="btn btn-gold" id="admTabCourierApi">Courier API Setup</button>
-        <button type="button" class="btn btn-forest" id="admTabGifts">Gift 🎁</button>
-        <button type="button" class="btn btn-gold" id="admTabSettings">Settings & Logs</button>
-        <button type="button" class="btn" style="background:#e0e0e0;" id="admLogoutBtn">Logout</button>
+      <div class="admin-nav-grid" id="adminBoxNavGrid">
+        <button type="button" class="adm-box-tab active-adm-box" data-adm-target="admSecOverview" data-tab-key="overview">
+          <span class="adm-tab-icon-wrap" id="admIcon-overview">📊</span>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecCats" data-tab-key="catalogs">
+          <span class="adm-tab-icon-wrap" id="admIcon-catalogs">🗂️</span>
+          <span>Catalogs</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecProds" data-tab-key="products">
+          <span class="adm-tab-icon-wrap" id="admIcon-products">📦</span>
+          <span>Products</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecOrders" data-tab-key="orders">
+          <span class="adm-tab-icon-wrap" id="admIcon-orders">🚚</span>
+          <span>Orders & Courier</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecCourierApi" data-tab-key="courier_api">
+          <span class="adm-tab-icon-wrap" id="admIcon-courier_api">🔌</span>
+          <span>Courier API Setup</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecGifts" data-tab-key="gifts">
+          <span class="adm-tab-icon-wrap" id="admIcon-gifts">🎁</span>
+          <span>Gift 🎁</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecSiteControl" data-tab-key="site_control">
+          <span class="adm-tab-icon-wrap" id="admIcon-site_control">🎛️</span>
+          <span>Site Control</span>
+        </button>
+        <button type="button" class="adm-box-tab" data-adm-target="admSecSettings" data-tab-key="settings">
+          <span class="adm-tab-icon-wrap" id="admIcon-settings">⚙️</span>
+          <span>Settings & Logs</span>
+        </button>
+        <button type="button" class="adm-box-tab" id="admLogoutBtn" style="grid-column: span 2;">
+          <span class="adm-tab-icon-wrap">🚪</span>
+          <span>Logout</span>
+        </button>
       </div>
 
       <div class="panel-card" id="admSecOverview">
@@ -1186,6 +1360,78 @@
         <div id="adminReviewsList"></div>
       </div>
 
+      <div class="panel-card" id="admSecSiteControl" style="display:none;">
+        <h3>🎛️ Site Control, Menu Icons & Cache Manager</h3>
+        <p style="font-size:0.84rem;opacity:0.85;margin-bottom:0.75rem;">
+          ওয়েবসাইটের খুঁটিনাটি সেকশন, অ্যাডমিন বাটনের আইকন/লোগো নিয়ন্ত্রণ করুন এবং প্রয়োজন অনুযায়ী ক্যাশ ডেটা ক্লিয়ার করুন।
+        </p>
+
+        <form id="siteControlForm" style="background:var(--cream-white);border:1px solid var(--border);border-radius:12px;padding:0.9rem;">
+          <strong style="color:var(--forest-green);font-size:0.9rem;">Storefront & Checkout Controls</strong>
+          <div class="info-grid" style="margin-top:0.5rem;">
+            <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;margin-top:0;">
+              <input type="checkbox" id="ctrlShowHero" checked style="width:auto;">
+              <span>Show Homepage Slider Banner</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;margin-top:0;">
+              <input type="checkbox" id="ctrlShowCatStrip" checked style="width:auto;">
+              <span>Show Boxed Category Strip</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;margin-top:0;">
+              <input type="checkbox" id="ctrlShowProdDesc" checked style="width:auto;">
+              <span>Show Short Description on Cards</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;margin-top:0;">
+              <input type="checkbox" id="ctrlShowWaFloat" checked style="width:auto;">
+              <span>Show Floating WhatsApp Button</span>
+            </label>
+          </div>
+
+          <div class="info-grid" style="margin-top:0.65rem;">
+            <div>
+              <label>Default Delivery Zone Charge (৳)</label>
+              <select id="ctrlDefaultDelivery">
+                <option value="60">Inside Bagerhat (৳60)</option>
+                <option value="120">Outside Bagerhat (৳120)</option>
+              </select>
+            </div>
+            <div>
+              <label>Custom Admin Box Icon / Logo Upload</label>
+              <div style="display:flex;gap:0.4rem;align-items:center;">
+                <select id="ctrlIconTargetTab" style="width:auto;">
+                  <option value="overview">Overview</option>
+                  <option value="catalogs">Catalogs</option>
+                  <option value="products">Products</option>
+                  <option value="orders">Orders & Courier</option>
+                  <option value="courier_api">Courier API Setup</option>
+                  <option value="gifts">Gift 🎁</option>
+                  <option value="site_control">Site Control</option>
+                  <option value="settings">Settings & Logs</option>
+                </select>
+                <input type="file" id="ctrlTabIconFile" accept="image/*" style="font-size:0.75rem;">
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.85rem;">
+            <button type="submit" class="btn btn-forest">Save Site Controls</button>
+            <button type="button" class="btn btn-gold" id="applyTabIconBtn">Upload & Set Tab Icon</button>
+            <button type="button" class="btn" style="background:#e5e7eb;" id="resetTabIconsBtn">Reset Default Icons</button>
+          </div>
+        </form>
+
+        <div style="background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:0.9rem;margin-top:1rem;">
+          <strong style="color:#9a3412;font-size:0.92rem;">🧹 Clear Cache & Local Storage Data</strong>
+          <p style="font-size:0.8rem;color:#7c2d12;margin-top:0.25rem;">
+            পুরনো ক্যাশ, পণ্যের অতিরিক্ত মেটা বা ব্রাউজার ক্যাশ পরিষ্কার করতে নিচের বাটনগুলো ব্যবহার করুন।
+          </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.7rem;">
+            <button type="button" class="btn btn-warn" id="clearCacheOnlyBtn">Clear App Cache</button>
+            <button type="button" class="btn btn-danger" id="clearAllBrowserCacheBtn">Clear All Cache & Reload</button>
+          </div>
+        </div>
+      </div>
+
       <div class="panel-card" id="admSecSettings" style="display:none;">
         <h3>Website Settings, Logo & 10 Auto-Sliding Banners</h3>
         <form id="websiteSettingsForm">
@@ -1255,7 +1501,7 @@
     </div>
 
     <div class="panel-card">
-<div class="section-head" style="margin-bottom:0.75rem;">
+      <div class="section-head" style="margin-bottom:0.75rem;">
         <h3 style="margin-bottom:0;">🔥 বেশি বিক্রিত কিছু পণ্য (Best Selling Products)</h3>
       </div>
       <div class="grid-products" id="cartBestSellersGrid"></div>
@@ -1366,6 +1612,25 @@
       facebook_url: 'https://www.facebook.com/share/19tShQMVbS/'
     };
 
+    const DEFAULT_SITE_CONTROLS = {
+      showHero: true,
+      showCatStrip: true,
+      showProdDesc: true,
+      showWaFloat: true,
+      defaultDelivery: '60'
+    };
+
+    const DEFAULT_ADMIN_ICONS = {
+      overview: '📊',
+      catalogs: '🗂️',
+      products: '📦',
+      orders: '🚚',
+      courier_api: '🔌',
+      gifts: '🎁',
+      site_control: '🎛️',
+      settings: '⚙️'
+    };
+
     const BD_LOCATIONS = {
       "Bagerhat (বাগেরহাট)": ["Bagerhat Sadar", "Fakirhat", "Mollahat", "Chitalmari", "Kachua", "Rampal", "Mongla", "Morrelganj", "Sharankhola"],
       "Khulna (খুলনা)": ["Khulna Sadar", "Sonadanga", "Khalishpur", "Daulatpur", "Dighalia", "Phultala", "Rupsa", "Batiaghata", "Dumuria", "Koyra", "Paikgachha", "Terokhada"],
@@ -1401,6 +1666,8 @@
     const READ_IDS_KEY = 'bhive_read_notif_ids_v1';
     const CART_48H_KEY = 'bhive_cart_48h_last_notif_v1';
     const EXTRA_PROD_META_KEY = 'bhive_prod_extra_meta_v1';
+    const SITE_CONTROLS_KEY = 'bhive_site_controls_v1';
+    const ADMIN_ICONS_KEY = 'bhive_admin_tab_icons_v1';
 
     let lang = localStorage.getItem('bhive_lang') || 'en';
     let allCatalogs = [];
@@ -1417,6 +1684,7 @@
     let activeOrderFolder = 'active';
     let activeModalProduct = null;
     let selectedModalVariation = null;
+    let activeLandingProduct = null;
 
     const showMsg = (text, isErr = false) => {
       const box = document.getElementById('globalMsg');
@@ -1433,9 +1701,55 @@
           action_text: actionText
         });
       } catch (_) {}
-      };
+    };
 
-    // --- PRODUCT EXTRA META (Description, Variations, Stock Alert Threshold) ---
+    function getSiteControls() {
+      return { ...DEFAULT_SITE_CONTROLS, ...JSON.parse(localStorage.getItem(SITE_CONTROLS_KEY) || '{}') };
+    }
+
+    function saveSiteControls(ctrl) {
+      localStorage.setItem(SITE_CONTROLS_KEY, JSON.stringify(ctrl));
+      applySiteControlsToUI();
+    }
+
+    function applySiteControlsToUI() {
+      const ctrl = getSiteControls();
+      const heroEl = document.getElementById('heroBannerSection');
+      const catStripEl = document.getElementById('headerCatStrip');
+      const waFloatEl = document.getElementById('floatWaBtn');
+
+      if (heroEl) heroEl.style.display = ctrl.showHero ? 'block' : 'none';
+      if (catStripEl) catStripEl.style.display = ctrl.showCatStrip ? 'flex' : 'none';
+      if (waFloatEl) waFloatEl.style.display = ctrl.showWaFloat ? 'inline-flex' : 'none';
+
+      if (document.getElementById('ctrlShowHero')) {
+        document.getElementById('ctrlShowHero').checked = Boolean(ctrl.showHero);
+        document.getElementById('ctrlShowCatStrip').checked = Boolean(ctrl.showCatStrip);
+        document.getElementById('ctrlShowProdDesc').checked = Boolean(ctrl.showProdDesc);
+        document.getElementById('ctrlShowWaFloat').checked = Boolean(ctrl.showWaFloat);
+        document.getElementById('ctrlDefaultDelivery').value = ctrl.defaultDelivery || '60';
+      }
+      renderProducts();
+      renderCartBestSellers();
+      }
+
+    function getAdminCustomIcons() {
+      return JSON.parse(localStorage.getItem(ADMIN_ICONS_KEY) || '{}');
+    }
+
+    function applyAdminTabIcons() {
+      const customIcons = getAdminCustomIcons();
+      Object.keys(DEFAULT_ADMIN_ICONS).forEach((key) => {
+        const wrap = document.getElementById(`admIcon-${key}`);
+        if (!wrap) return;
+        if (customIcons[key]) {
+          wrap.innerHTML = `<img src="${customIcons[key]}" alt="${key}">`;
+        } else {
+          wrap.textContent = DEFAULT_ADMIN_ICONS[key];
+        }
+      });
+    }
+
     function getExtraProdMetaMap() {
       return JSON.parse(localStorage.getItem(EXTRA_PROD_META_KEY) || '{}');
     }
@@ -1491,7 +1805,6 @@
       return Number(prod.stock_qty) <= prod.alertThreshold;
     }
 
-    // --- NOTIFICATION SYSTEM ---
     function getReadIds() {
       return JSON.parse(localStorage.getItem(READ_IDS_KEY) || '[]');
     }
@@ -1629,9 +1942,8 @@
       }
     }
 
-    // --- CART & ORDER HELPERS ---
     const getCart = () => JSON.parse(localStorage.getItem('bhive_cart') || '[]');
-    const getDeliveryCharge = () => Number(document.getElementById('codZone')?.value || 60);
+    const getDeliveryCharge = () => Number(document.getElementById('codZone')?.value || getSiteControls().defaultDelivery || 60);
 
     const saveCart = (c) => {
       localStorage.setItem('bhive_cart', JSON.stringify(c));
@@ -1663,8 +1975,8 @@
       };
     };
 
-    const addProductToCart = (prod, variation = null) => {
-      if (!prod) return;
+    const addProductToCart = (prod, variation = null, silent = false, qtyToAdd = 1) => {
+      if (!prod) return false;
       const chosenVar = variation || (Array.isArray(prod.variations) && prod.variations.length ? prod.variations[0] : null);
       const { price, stock, varLabel } = getEffectivePriceAndStock(prod, chosenVar);
       const cartKey = varLabel ? `${prod.id}::${varLabel}` : prod.id;
@@ -1673,18 +1985,68 @@
       const cart = getCart();
       const ex = cart.find((i) => (i.cartKey || i.id) === cartKey);
       if (ex) {
-        if (ex.qty + 1 > Math.max(stock, 1)) {
+        if (ex.qty + qtyToAdd > Math.max(stock, 1)) {
           showMsg('Reached available stock limit.', true);
           return false;
         }
-        ex.qty += 1;
+        ex.qty += qtyToAdd;
       } else {
-        cart.push({ id: prod.id, cartKey, variation: varLabel, name_en: displayName, name_bn: varLabel ? `${prod.name_bn || prod.name_en} (${varLabel})` : prod.name_bn, price, qty: 1 });
+        cart.push({ id: prod.id, cartKey, variation: varLabel, name_en: displayName, name_bn: varLabel ? `${prod.name_bn || prod.name_en} (${varLabel})` : prod.name_bn, price, qty: qtyToAdd });
       }
       saveCart(cart);
-      showMsg(`Added to cart${varLabel ? ` (${varLabel})` : ''}!`);
+      if (!silent) showMsg(`Added to cart${varLabel ? ` (${varLabel})` : ''}!`);
       return true;
     };
+
+    async function submitDirectCodOrder({ customerName, customerPhone, district, upazila, streetAddr, deliveryCharge, items }) {
+      if (!items || !items.length) {
+        showMsg('No items to order!', true);
+        return false;
+      }
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        showMsg('Please login to your account first to place an order.', true);
+        switchView('account');
+        return false;
+        }
+
+      const subtotal = items.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+      const totalAmount = subtotal + Number(deliveryCharge || 60);
+      const orderNumber = 'BHV-' + Date.now().toString().slice(-6);
+      const fullAddress = `${streetAddr}, ${upazila}, ${district}`;
+
+      const { error } = await supabase.from('orders').insert({
+        order_number: orderNumber,
+        customer_id: session.user.id,
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        district,
+        upazila,
+        delivery_address: fullAddress,
+        items,
+        subtotal,
+        delivery_charge: Number(deliveryCharge || 60),
+        total_amount: totalAmount,
+        payment_method: 'COD',
+        order_status: 'Pending'
+      });
+
+      if (error) {
+        showMsg('Order failed: ' + error.message, true);
+        return false;
+      }
+
+      await pushNotification({
+        title: `🛒 নতুন অর্ডার #${orderNumber} গ্রহণ করা হয়েছে`,
+        message: `আপনার অর্ডারটি (৳${totalAmount.toFixed(0)}) পেন্ডিং অবস্থায় আছে। কনফার্ম থেকে ডেলিভারি পর্যন্ত প্রতিটি ধাপে নোটিফিকেশন পাবেন।`,
+        type: 'New Order',
+        targetUserId: session.user.id
+      });
+
+      showMsg(`Order #${orderNumber} placed successfully (Cash on Delivery)!`);
+      switchView('account');
+      return true;
+    }
 
     function bindDistrictUpazila(distId, upaId, onDistrictChange) {
       const distSel = document.getElementById(distId);
@@ -1705,14 +2067,16 @@
     }
 
     function populateLocations() {
+      const defZone = getSiteControls().defaultDelivery || '60';
       bindDistrictUpazila('codDistrict', 'codUpazila', (selectedDist) => {
-        document.getElementById('codZone').value = selectedDist.includes('Bagerhat') ? '60' : '120';
+        document.getElementById('codZone').value = selectedDist.includes('Bagerhat') ? defZone : '120';
         renderCart();
       });
       bindDistrictUpazila('addrDistrict', 'addrUpazila');
     }
 
     function switchView(viewName) {
+      document.getElementById('view-landing').style.display = 'none';
       ['store', 'account', 'admin', 'cart'].forEach((v) => {
         document.getElementById('view-' + v).style.display = v === viewName ? 'block' : 'none';
       });
@@ -1726,6 +2090,251 @@
         renderCart();
         renderCartBestSellers();
       }
+    }
+
+    function getProductLandingUrl(prodId) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.searchParams.set('product', prodId);
+      return url.toString();
+    }
+
+    async function shareProductLandingLink(prod) {
+      if (!prod) return;
+      const landingUrl = getProductLandingUrl(prod.id);
+      const title = lang === 'bn' ? (prod.name_bn || prod.name_en) : prod.name_en;
+      const priceInfo = getEffectivePriceAndStock(prod, prod.variations?.[0] || null);
+      const shareText = `${title} — মাত্র ৳${priceInfo.price.toFixed(0)}! এখনই অর্ডার করুন:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${title} | BHIVE MART`,
+            text: shareText,
+            url: landingUrl
+          });
+          return;
+        } catch (_) {}
+      }
+
+      try {
+        await navigator.clipboard?.writeText(`${shareText} ${landingUrl}`);
+      } catch (_) {}
+      showMsg(`Landing page link copied! সোশ্যাল মিডিয়ায় পেস্ট করে শেয়ার করুন: ${landingUrl}`);
+    }
+
+    function renderProductLandingPage(productId) {
+      const prod = allProducts.find((p) => String(p.id) === String(productId));
+      if (!prod) {
+        switchView('store');
+        return;
+      }
+      activeLandingProduct = prod;
+      let activeVar = Array.isArray(prod.variations) && prod.variations.length ? prod.variations[0] : null;
+      const title = lang === 'bn' ? (prod.name_bn || prod.name_en) : prod.name_en;
+      const imgs = Array.isArray(prod.images) ? prod.images : [];
+      const landingUrl = getProductLandingUrl(prod.id);
+
+      window.history.replaceState({}, '', `?product=${encodeURIComponent(prod.id)}`);
+
+      ['store', 'account', 'admin', 'cart'].forEach((v) => {
+        document.getElementById('view-' + v).style.display = 'none';
+      });
+      document.getElementById('view-landing').style.display = 'block';
+      document.getElementById('storeSearchBar').style.display = 'none';
+      document.getElementById('lpHeaderTitle').textContent = title;
+
+      const box = document.getElementById('lpCardContent');
+      const pricing = getEffectivePriceAndStock(prod, activeVar);
+      const defZone = getSiteControls().defaultDelivery || '60';
+
+      box.innerHTML = `
+        <div class="info-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start;">
+          <div>
+            <div class="modal-main-media" id="lpMainMedia">
+              ${imgs[0] ? `<img src="${imgs[0]}" alt="${title}">` : `<div style="padding:2rem;">BHIVE MART</div>`}
+            </div>
+            <div class="modal-thumbs" id="lpThumbs">
+              ${imgs.map((u, i) => `<img src="${u}" data-lp-img="${u}" alt="Photo ${i + 1}">`).join('')}
+              ${prod.video_url ? `<button type="button" class="btn btn-gold" id="lpPlayVideoBtn">▶ Watch Video</button>` : ''}
+            </div>
+          </div>
+
+          <div>
+            <h2 style="color:var(--forest-green);font-size:1.35rem;margin-bottom:0.4rem;">${title}</h2>
+            <div class="price-row" id="lpPriceBox" style="font-size:1.25rem;margin-bottom:0.6rem;">
+              <span>৳${pricing.price.toFixed(0)}</span>
+              ${pricing.oldPrice ? `<span class="old-price">৳${pricing.oldPrice.toFixed(0)}</span>` : ''}
+            </div>
+            <div id="lpStockMeta" style="font-size:0.82rem;opacity:0.82;margin-bottom:0.75rem;">
+              Stock: ${pricing.stock} ${prod.sku ? `• SKU: ${prod.sku}` : ''}
+            </div>
+
+            ${prod.description ? `
+              <p style="font-size:0.9rem;background:var(--cream-white);padding:0.75rem;border-radius:10px;border:1px solid var(--border);margin-bottom:0.85rem;">
+                ${prod.description}
+              </p>
+            ` : ''}
+
+            ${Array.isArray(prod.variations) && prod.variations.length ? `
+              <div style="margin-bottom:0.9rem;">
+                <div style="font-size:0.84rem;font-weight:700;margin-bottom:0.35rem;color:var(--forest-green);">প্যাকেজ / ভ্যারিয়েশন নির্বাচন করুন:</div>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;" id="lpVarList">
+                  ${prod.variations.map((v, idx) => `
+                    <button type="button" class="var-pill-btn ${idx === 0 ? 'active-var' : ''}" data-lp-var="${idx}">
+                      ${v.label} — ৳${v.price}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+              <button type="button" class="btn btn-forest" id="lpAddCartBtn" style="flex:1;padding:0.65rem;">Add to Cart</button>
+              <button type="button" class="btn btn-gold" id="lpScrollOrderBtn" style="flex:1;padding:0.65rem;">⚡ Quick COD Order</button>
+              <button type="button" class="btn" id="lpShareBtn" style="background:#eef6f1;color:var(--forest-green);border:1px solid var(--forest-green);padding:0.65rem;">📤 Share</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-cod-box" id="lpQuickOrderBox">
+          <h3 style="color:var(--forest-green);margin-bottom:0.25rem;">⚡ সরাসরি দ্রুত অর্ডার করুন (Quick Cash on Delivery)</h3>
+          <p style="font-size:0.82rem;opacity:0.85;margin-bottom:0.6rem;">নিচের ফর্মটি পূরণ করে এক ক্লিকেই পণ্যটি অর্ডার করুন।</p>
+          <form id="lpQuickCodForm">
+            <div class="info-grid">
+              <div>
+                <label>আপনার নাম (Full Name)</label>
+                <input type="text" id="lpCodName" required placeholder="আপনার পূর্ণ নাম">
+              </div>
+              <div>
+                <label>মোবাইল নম্বর (Phone)</label>
+                <input type="text" id="lpCodPhone" required placeholder="01XXXXXXXXX">
+              </div>
+              <div>
+                <label>পরিমাণ (Quantity)</label>
+                <input type="number" id="lpCodQty" min="1" value="1" required>
+              </div>
+              <div>
+                <label>ডেলিভারি জোন (Delivery Charge)</label>
+                <select id="lpCodZone">
+                  <option value="60" ${defZone === '60' ? 'selected' : ''}>Inside Bagerhat / Local (৳60)</option>
+                  <option value="120" ${defZone === '120' ? 'selected' : ''}>Outside Bagerhat / Nationwide (৳120)</option>
+                </select>
+              </div>
+              <div>
+                <label>জেলা (District)</label>
+                <select id="lpCodDistrict" required></select>
+              </div>
+              <div>
+                <label>উপজেলা / থানা (Upazila / Thana)</label>
+                <select id="lpCodUpazila" required></select>
+              </div>
+            </div>
+
+            <label>বিস্তারিত ঠিকানা (House / Road / Bazar)</label>
+            <textarea id="lpCodAddress" rows="2" required placeholder="বাড়ি/রোড/বাজার বা ল্যান্ডমার্ক লিখুন..."></textarea>
+
+            <div id="lpOrderSummaryLine" style="margin-top:0.65rem;font-weight:800;color:var(--forest-green);font-size:0.98rem;"></div>
+
+            <button type="submit" class="btn btn-gold" style="margin-top:0.75rem;width:100%;padding:0.72rem;font-size:0.92rem;">
+              ✅ Confirm Cash on Delivery Order
+            </button>
+          </form>
+        </div>
+      `;
+
+      const updateLpSummary = () => {
+        const pInfo = getEffectivePriceAndStock(prod, activeVar);
+        const qty = Math.max(1, Number(document.getElementById('lpCodQty')?.value || 1));
+        const del = Number(document.getElementById('lpCodZone')?.value || 60);
+        const total = (pInfo.price * qty) + del;
+        const sumEl = document.getElementById('lpOrderSummaryLine');
+        if (sumEl) {
+          sumEl.textContent = `পণ্য: ৳${(pInfo.price * qty).toFixed(0)} + ডেলিভারি: ৳${del} = মোট: ৳${total.toFixed(0)}`;
+        }
+      };
+
+      bindDistrictUpazila('lpCodDistrict', 'lpCodUpazila', (distVal) => {
+        const zSel = document.getElementById('lpCodZone');
+        if (zSel) zSel.value = distVal.includes('Bagerhat') ? defZone : '120';
+        updateLpSummary();
+      });
+
+      document.getElementById('lpCodQty').addEventListener('input', updateLpSummary);
+      document.getElementById('lpCodZone').addEventListener('change', updateLpSummary);
+      updateLpSummary();
+
+      box.querySelectorAll('[data-lp-img]').forEach((imgEl) => {
+        imgEl.addEventListener('click', () => {
+          document.getElementById('lpMainMedia').innerHTML = `<img src="${imgEl.getAttribute('data-lp-img')}" alt="${title}">`;
+        });
+      });
+
+      const lpVidBtn = document.getElementById('lpPlayVideoBtn');
+      if (lpVidBtn && prod.video_url) {
+        lpVidBtn.addEventListener('click', () => {
+          document.getElementById('lpMainMedia').innerHTML = `<video src="${prod.video_url}" controls autoplay playsinline></video>`;
+        });
+      }
+
+      box.querySelectorAll('[data-lp-var]').forEach((vBtn) => {
+        vBtn.addEventListener('click', () => {
+          box.querySelectorAll('[data-lp-var]').forEach((b) => b.classList.remove('active-var'));
+          vBtn.classList.add('active-var');
+          activeVar = prod.variations[Number(vBtn.getAttribute('data-lp-var'))];
+          const pInfo = getEffectivePriceAndStock(prod, activeVar);
+          document.getElementById('lpPriceBox').innerHTML = `<span>৳${pInfo.price.toFixed(0)}</span>`;
+          document.getElementById('lpStockMeta').textContent = `Stock: ${pInfo.stock} • Option: ${activeVar.label}`;
+          updateLpSummary();
+        });
+      });
+
+      document.getElementById('lpAddCartBtn').addEventListener('click', () => {
+        const q = Math.max(1, Number(document.getElementById('lpCodQty')?.value || 1));
+        addProductToCart(prod, activeVar, false, q);
+      });
+      document.getElementById('lpScrollOrderBtn').addEventListener('click', () => {
+        document.getElementById('lpQuickOrderBox')?.scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('lpShareBtn').addEventListener('click', () => shareProductLandingLink(prod));
+      document.getElementById('lpCopyLinkBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(landingUrl);
+        showMsg('Landing page link copied!');
+      });
+      document.getElementById('lpSocialShareBtn').addEventListener('click', () => shareProductLandingLink(prod));
+      document.getElementById('lpBackToStoreBtn').addEventListener('click', () => {
+        activeLandingProduct = null;
+        window.history.replaceState({}, '', window.location.pathname);
+        switchView('store');
+         });
+
+      document.getElementById('lpQuickCodForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pInfo = getEffectivePriceAndStock(prod, activeVar);
+        const qty = Math.max(1, Number(document.getElementById('lpCodQty').value || 1));
+        const itemName = pInfo.varLabel ? `${prod.name_en} (${pInfo.varLabel})` : prod.name_en;
+        const ok = await submitDirectCodOrder({
+          customerName: document.getElementById('lpCodName').value.trim(),
+          customerPhone: document.getElementById('lpCodPhone').value.trim(),
+          district: document.getElementById('lpCodDistrict').value,
+          upazila: document.getElementById('lpCodUpazila').value,
+          streetAddr: document.getElementById('lpCodAddress').value.trim(),
+          deliveryCharge: Number(document.getElementById('lpCodZone').value || 60),
+          items: [{
+            id: prod.id,
+            cartKey: pInfo.varLabel ? `${prod.id}::${pInfo.varLabel}` : prod.id,
+            variation: pInfo.varLabel,
+            name_en: itemName,
+            name_bn: pInfo.varLabel ? `${prod.name_bn || prod.name_en} (${pInfo.varLabel})` : prod.name_bn,
+            price: pInfo.price,
+            qty
+          }]
+        });
+        if (ok) {
+          activeLandingProduct = null;
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      });
     }
 
     function setupSecretAdminTriggers() {
@@ -1781,7 +2390,7 @@
           goLogin.addEventListener('click', () => {
             modal.style.display = 'none';
             switchView('account');
-            });
+          });
         }
       }
       modal.style.display = 'flex';
@@ -2028,6 +2637,7 @@
     }
 
     function buildProductCardHtml(p) {
+      const ctrl = getSiteControls();
       const firstVar = Array.isArray(p.variations) && p.variations.length ? p.variations[0] : null;
       const { price, oldPrice, stock } = getEffectivePriceAndStock(p, firstVar);
       const imgs = Array.isArray(p.images) ? p.images : [];
@@ -2040,7 +2650,7 @@
         ? `<div class="thumb-strip">${imgs.map((u) => `<img src="${u}" data-swap-target="main-img-${p.id}" alt="thumb">`).join('')}</div>`
         : '';
 
-      const descHtml = p.description
+      const descHtml = (ctrl.showProdDesc && p.description)
         ? `<div class="product-desc-short">${p.description}</div>`
         : '';
 
@@ -2060,7 +2670,9 @@
               ${oldPrice ? `<span class="old-price">৳${oldPrice.toFixed(0)}</span>` : ''}
             </div>
             <div class="card-btns">
-              <button class="btn-add" data-add-prod="${p.id}" type="button" ${stock <= 0 ? 'disabled' : ''}>${lang === 'bn' ? 'কার্ট' : 'Add to Cart'}</button>
+              <button class="btn-add" data-add-prod="${p.id}" type="button" ${stock <= 0 ? 'disabled' : ''}>Add to Cart</button>
+              <button class="btn-order-now" data-order-now-prod="${p.id}" type="button" ${stock <= 0 ? 'disabled' : ''}>Order Now</button>
+              <button class="btn-share-card" data-share-prod="${p.id}" type="button" title="Share Landing Page">📤</button>
               <button class="btn-wish" data-wish-prod="${p.id}" type="button" title="Save to Wishlist">♡</button>
             </div>
           </div>
@@ -2086,6 +2698,24 @@
         btn.addEventListener('click', () => {
           const prod = allProducts.find((x) => x.id === btn.getAttribute('data-add-prod'));
           addProductToCart(prod);
+        });
+      });
+
+      container.querySelectorAll('[data-order-now-prod]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prod = allProducts.find((x) => x.id === btn.getAttribute('data-order-now-prod'));
+          const added = addProductToCart(prod, null, true);
+          if (added) {
+            switchView('cart');
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-share-prod]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const prod = allProducts.find((x) => x.id === btn.getAttribute('data-share-prod'));
+          shareProductLandingLink(prod);
         });
       });
 
@@ -2159,7 +2789,7 @@
         document.getElementById('cartDeliveryVal').textContent = '0';
         document.getElementById('cartTotalVal').textContent = '0';
         return;
-        }
+      }
 
       let subtotal = 0;
       box.innerHTML = cart.map((item, idx) => {
@@ -2233,10 +2863,16 @@
       allCatalogs = cats || [];
       allProducts = (prods || []).map(enrichProduct);
       applySettingsToUI(settings);
+      applySiteControlsToUI();
       renderCategoryStrip();
       renderProducts();
       renderCartBestSellers();
       loadApprovedReviews();
+
+      const sharedProdId = new URLSearchParams(window.location.search).get('product');
+      if (sharedProdId && allProducts.some((p) => String(p.id) === String(sharedProdId))) {
+        renderProductLandingPage(sharedProdId);
+      }
     }
 
     async function ensureProfileAndReferral(session) {
@@ -2290,7 +2926,7 @@
         document.getElementById('authCard').style.display = 'block';
         document.getElementById('accountDashboard').style.display = 'none';
         return;
-      }
+        }
       document.getElementById('authCard').style.display = 'none';
       document.getElementById('accountDashboard').style.display = 'block';
 
@@ -2450,7 +3086,7 @@
       document.getElementById('cfgUsername').value = cfg.username || '';
       document.getElementById('cfgPassword').value = cfg.password || '';
       document.getElementById('cfgIsActive').checked = Boolean(cfg.is_active);
-        }
+    }
 
     function renderCourierSummary() {
       const box = document.getElementById('courierStatusSummary');
@@ -2479,6 +3115,8 @@
       }
       document.getElementById('adminLoginBox').style.display = 'none';
       document.getElementById('adminDashboard').style.display = 'block';
+      applyAdminTabIcons();
+      applySiteControlsToUI();
       await refreshAdminLists();
       await loadAdminOrders();
       await loadAdminExtras();
@@ -2606,7 +3244,7 @@
         });
         if (fnErr || fnData?.error) {
           throw new Error(fnData?.error || fnErr?.message || 'Live Courier API call failed');
-        }
+    }
         trackingId = fnData.tracking_id || trackingId;
         dispatchMode = fnData.mode || 'live_api';
       }
@@ -2757,7 +3395,7 @@
             showMsg('Courier/Order error: ' + err.message, true);
           }
         });
-        });
+      });
 
       box.querySelectorAll('[data-del-order]').forEach((btn) => {
         btn.addEventListener('click', async () => {
@@ -2891,10 +3529,10 @@
       renderCategoryStrip();
       renderProducts();
       renderCartBestSellers();
+      if (activeLandingProduct) renderProductLandingPage(activeLandingProduct.id);
       showMsg(lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে।' : 'Language switched to English.');
     };
 
-    // Notification Bell Modal Events
     document.getElementById('navNotifBellBtn').addEventListener('click', async () => {
       if ('Notification' in window && Notification.permission === 'default') {
         try { await Notification.requestPermission(); } catch (_) {}
@@ -2911,10 +3549,12 @@
       loadNotifications();
     });
 
-    // Bottom Navigation & Share Modal Events
     document.getElementById('mobHomeBtn').addEventListener('click', () => {
+      if (window.location.search) {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+      activeLandingProduct = null;
       switchView('store');
-      window.location.reload();
     });
     document.getElementById('mobAccountBtn').addEventListener('click', () => switchView('account'));
     document.getElementById('mobShareBtn').addEventListener('click', () => openShareModal());
@@ -2944,7 +3584,6 @@
       }
     });
 
-    // Product Detail Modal Events
     document.getElementById('closePdmBtn').addEventListener('click', () => {
       document.getElementById('productDetailModal').style.display = 'none';
       activeModalProduct = null;
@@ -2955,9 +3594,16 @@
     });
     document.getElementById('pdmBuyNowBtn').addEventListener('click', () => {
       if (activeModalProduct) {
-        addProductToCart(activeModalProduct, selectedModalVariation);
+        addProductToCart(activeModalProduct, selectedModalVariation, true);
         document.getElementById('productDetailModal').style.display = 'none';
         switchView('cart');
+        }
+    });
+    document.getElementById('pdmOpenLandingBtn').addEventListener('click', () => {
+      if (activeModalProduct) {
+        const pid = activeModalProduct.id;
+        document.getElementById('productDetailModal').style.display = 'none';
+        renderProductLandingPage(pid);
       }
     });
     document.getElementById('pdmChatForm').addEventListener('submit', async (e) => {
@@ -2984,7 +3630,6 @@
       }
     });
 
-    // Edit Product Modal Submit
     document.getElementById('closeEditProdModalBtn').addEventListener('click', () => {
       document.getElementById('editProductModal').style.display = 'none';
     });
@@ -3160,51 +3805,19 @@
         return;
       }
 
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        showMsg('Please login to your account first to place an order.', true);
-        switchView('account');
-        return;
-      }
-
-      const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      const deliveryCharge = getDeliveryCharge();
-      const totalAmount = subtotal + deliveryCharge;
-      const orderNumber = 'BHV-' + Date.now().toString().slice(-6);
-      const district = document.getElementById('codDistrict').value;
-      const upazila = document.getElementById('codUpazila').value;
-      const streetAddr = document.getElementById('codAddress').value.trim();
-      const fullAddress = `${streetAddr}, ${upazila}, ${district}`;
-
-      const { error } = await supabase.from('orders').insert({
-        order_number: orderNumber,
-        customer_id: session.user.id,
-        customer_name: document.getElementById('codName').value.trim(),
-        customer_phone: document.getElementById('codPhone').value.trim(),
-        district,
-        upazila,
-        delivery_address: fullAddress,
-        items: cart,
-        subtotal,
-        delivery_charge: deliveryCharge,
-        total_amount: totalAmount,
-        payment_method: 'COD',
-        order_status: 'Pending'
+      const ok = await submitDirectCodOrder({
+        customerName: document.getElementById('codName').value.trim(),
+        customerPhone: document.getElementById('codPhone').value.trim(),
+        district: document.getElementById('codDistrict').value,
+        upazila: document.getElementById('codUpazila').value,
+        streetAddr: document.getElementById('codAddress').value.trim(),
+        deliveryCharge: getDeliveryCharge(),
+        items: cart
       });
 
-      if (error) {
-        showMsg('Order failed: ' + error.message, true);
-      } else {
+      if (ok) {
         saveCart([]);
         document.getElementById('codAddress').value = '';
-        await pushNotification({
-          title: `🛒 নতুন অর্ডার #${orderNumber} গ্রহণ করা হয়েছে`,
-          message: `আপনার অর্ডারটি (৳${totalAmount.toFixed(0)}) পেন্ডিং অবস্থায় আছে। কনফার্ম থেকে ডেলিভারি পর্যন্ত প্রতিটি ধাপে নোটিফিকেশন পাবেন।`,
-          type: 'New Order',
-          targetUserId: session.user.id
-        });
-        showMsg(`Order #${orderNumber} placed successfully (Cash on Delivery)!`);
-        switchView('account');
       }
     });
 
@@ -3302,12 +3915,26 @@
       loadCustomerAccount();
     });
 
-    const adminSections = ['admSecOverview', 'admSecCats', 'admSecProds', 'admSecOrders', 'admSecCourierApi', 'admSecGifts', 'admSecSettings'];
+    const adminSections = ['admSecOverview', 'admSecCats', 'admSecProds', 'admSecOrders', 'admSecCourierApi', 'admSecGifts', 'admSecSiteControl', 'admSecSettings'];
     const showAdminSec = (activeId) => {
       adminSections.forEach((id) => {
         document.getElementById(id).style.display = id === activeId ? 'block' : 'none';
       });
-    };
+      document.querySelectorAll('#adminBoxNavGrid .adm-box-tab[data-adm-target]').forEach((tab) => {
+        tab.classList.toggle('active-adm-box', tab.getAttribute('data-adm-target') === activeId);
+      });
+       };
+
+    document.querySelectorAll('#adminBoxNavGrid .adm-box-tab[data-adm-target]').forEach((tab) => {
+      tab.addEventListener('click', async () => {
+        const targetId = tab.getAttribute('data-adm-target');
+        showAdminSec(targetId);
+        if (targetId === 'admSecOverview' || targetId === 'admSecOrders') await loadAdminOrders();
+        if (targetId === 'admSecCourierApi') await loadCourierConfigs();
+        if (targetId === 'admSecGifts' || targetId === 'admSecSettings') await loadAdminExtras();
+        if (targetId === 'admSecSiteControl') applySiteControlsToUI();
+      });
+    });
 
     document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3321,14 +3948,76 @@
     document.getElementById('admLogoutBtn').addEventListener('click', async () => {
       await supabase.auth.signOut();
       checkAdminAuth();
-      });
-    document.getElementById('admTabOverview').addEventListener('click', () => { showAdminSec('admSecOverview'); loadAdminOrders(); });
-    document.getElementById('admTabCats').addEventListener('click', () => showAdminSec('admSecCats'));
-    document.getElementById('admTabProds').addEventListener('click', () => showAdminSec('admSecProds'));
-    document.getElementById('admTabOrders').addEventListener('click', () => { showAdminSec('admSecOrders'); loadAdminOrders(); });
-    document.getElementById('admTabCourierApi').addEventListener('click', () => { showAdminSec('admSecCourierApi'); loadCourierConfigs(); });
-    document.getElementById('admTabGifts').addEventListener('click', () => { showAdminSec('admSecGifts'); loadAdminExtras(); });
-    document.getElementById('admTabSettings').addEventListener('click', () => { showAdminSec('admSecSettings'); loadAdminExtras(); });
+    });
+
+    document.getElementById('siteControlForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nextCtrl = {
+        showHero: document.getElementById('ctrlShowHero').checked,
+        showCatStrip: document.getElementById('ctrlShowCatStrip').checked,
+        showProdDesc: document.getElementById('ctrlShowProdDesc').checked,
+        showWaFloat: document.getElementById('ctrlShowWaFloat').checked,
+        defaultDelivery: document.getElementById('ctrlDefaultDelivery').value
+      };
+      saveSiteControls(nextCtrl);
+      document.getElementById('codZone').value = nextCtrl.defaultDelivery;
+      renderCart();
+      await logAdminAction('Updated Site Control settings');
+      showMsg('Site control settings saved & applied!');
+    });
+
+    document.getElementById('applyTabIconBtn').addEventListener('click', async () => {
+      const tabKey = document.getElementById('ctrlIconTargetTab').value;
+      const file = document.getElementById('ctrlTabIconFile').files[0];
+      if (!file) {
+        showMsg('আগে একটি আইকন/লোগো ছবি নির্বাচন করুন।', true);
+        return;
+      }
+      try {
+        const iconUrl = await uploadImg('catalog-images', file);
+        const map = getAdminCustomIcons();
+        map[tabKey] = iconUrl;
+        localStorage.setItem(ADMIN_ICONS_KEY, JSON.stringify(map));
+        applyAdminTabIcons();
+        document.getElementById('ctrlTabIconFile').value = '';
+        await logAdminAction(`Updated admin box icon for ${tabKey}`);
+        showMsg(`Admin "${tabKey}" box icon/logo updated!`);
+      } catch (err) {
+        showMsg(err.message, true);
+      }
+    });
+
+    document.getElementById('resetTabIconsBtn').addEventListener('click', async () => {
+      localStorage.removeItem(ADMIN_ICONS_KEY);
+      applyAdminTabIcons();
+      await logAdminAction('Reset admin box icons to default');
+      showMsg('Default admin icons restored!');
+    });
+
+    document.getElementById('clearCacheOnlyBtn').addEventListener('click', async () => {
+      localStorage.removeItem(EXTRA_PROD_META_KEY);
+      localStorage.removeItem(NOTIF_STORAGE_KEY);
+      localStorage.removeItem(READ_IDS_KEY);
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      await loadNotifications();
+      await loadStore();
+      showMsg('App cache & temporary local data cleared!');
+    });
+
+    document.getElementById('clearAllBrowserCacheBtn').addEventListener('click', async () => {
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch (_) {}
+      window.location.reload(true);
+    });
 
     document.getElementById('catalogForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3463,7 +4152,6 @@
       }
     });
 
-    // Fixed + Add Banner Handler
     document.getElementById('addSingleBannerBtn').addEventListener('click', async () => {
       const fileInput = document.getElementById('setBannerFileSingle');
       const file = fileInput && fileInput.files ? fileInput.files[0] : null;
@@ -3558,6 +4246,8 @@
       document.getElementById('regRefCode').value = urlRef.trim().toUpperCase();
     }
     document.getElementById('langToggle').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+    applyAdminTabIcons();
+    applySiteControlsToUI();
     setupSecretAdminTriggers();
     populateLocations();
     saveCart(getCart());
